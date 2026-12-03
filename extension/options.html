@@ -1,16 +1,82 @@
 <!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <title data-i18n="optionsTitle">cow-x Settings</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px; color: #0f1419; background: #f7f9f9;
+    display: flex; justify-content: center; padding: 32px 16px;
+  }
+  form { width: 100%; max-width: 560px; }
+  h1 { font-size: 20px; margin-bottom: 4px; }
+  .sub { color: #536471; font-size: 13px; margin-bottom: 20px; }
+  .card {
+    background: #fff; border: 1px solid #cfd9de; border-radius: 16px;
+    padding: 20px; margin-bottom: 16px;
+  }
+  .card h2 { font-size: 15px; margin-bottom: 12px; }
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; color: #536471; }
+  input, textarea {
+    width: 100%; padding: 9px 12px; font: inherit; color: #0f1419;
+    border: 1px solid #cfd9de; border-radius: 10px; outline: none;
+    transition: border-color 0.15s; background: #fff;
+  }
+  input:focus, textarea:focus { border-color: #1d9bf0; }
+  textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
+  .hint { margin-top: 6px; color: #536471; font-size: 12px; line-height: 1.5; }
+  button {
+    width: 100%; padding: 11px; font: inherit; font-weight: 600; cursor: pointer;
+    background: #1d9bf0; color: #fff; border: none; border-radius: 22px;
+    transition: background 0.15s;
+  }
+  button:hover { background: #1a8cd8; }
+</style>
+</head>
+<body>
 <form>
-  <label><span data-i18n="baseUrlLabel">Base URL</span><br><input name="baseUrl" data-i18n-placeholder="baseUrlPlaceholder" placeholder="http://127.0.0.1:3425" size="40"></label>
-  <br><br>
-  <label><span data-i18n="modelLabel">Model</span><br><input name="model" data-i18n-placeholder="modelPlaceholder" placeholder="dewu/qwen4-max"></label>
-  <br><br>
-  <label><span data-i18n="apiKeyLabel">API Key</span><br><input name="apiKey" type="password" size="40"></label>
-  <label><span data-i18n="personaLabel">My Persona (generate replies matching this identity)</span><br><textarea name="persona" rows="4" cols="50" data-i18n-placeholder="personaPlaceholder" placeholder="e.g. A 30-year-old programmer who loves to complain but is kind-hearted, with a touch of self-deprecation"></textarea></label>
-  <br><br>
-  <label><span data-i18n="stylesLabel">Reply Styles (one per line: name | prompt)</span><br><textarea name="styles" rows="5" cols="50" data-i18n-placeholder="stylesPlaceholder" placeholder="Snarky | Sharp, witty roasts&#10;Warm | Empathetic and gentle"></textarea></label>
-  <br><br>
+  <h1>cow-x</h1>
+  <div class="sub" data-i18n="optionsSub">Fully local. Your data only goes to the address you configure below.</div>
+
+  <div class="card">
+    <h2 data-i18n="apiSection">Local API</h2>
+    <div class="field">
+      <label for="f-baseUrl" data-i18n="baseUrlLabel">Base URL</label>
+      <input id="f-baseUrl" name="baseUrl" data-i18n-placeholder="baseUrlPlaceholder" placeholder="http://127.0.0.1:3425">
+      <div class="hint" data-i18n="baseUrlHint">Without /v1 suffix. Only 127.0.0.1 or localhost allowed.</div>
+    </div>
+    <div class="field">
+      <label for="f-model" data-i18n="modelLabel">Model</label>
+      <input id="f-model" name="model" data-i18n-placeholder="modelPlaceholder" placeholder="dewu/qwen4-max">
+    </div>
+    <div class="field">
+      <label for="f-apiKey" data-i18n="apiKeyLabel">API Key</label>
+      <input id="f-apiKey" name="apiKey" type="password">
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="personaLabel">My Persona (generate replies matching this identity)</h2>
+    <div class="field">
+      <textarea id="f-persona" name="persona" rows="6" data-i18n-placeholder="personaPlaceholder" placeholder="e.g. A 30-year-old programmer who loves to complain but is kind-hearted, with a touch of self-deprecation"></textarea>
+      <div class="hint" data-i18n="personaHint">Who you are. Applied to every generation.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="stylesLabel">Reply Styles (one per line: name | prompt)</h2>
+    <div class="field">
+      <textarea id="f-styles" name="styles" rows="5" data-i18n-placeholder="stylesPlaceholder" placeholder="Snarky | Sharp, witty roasts&#10;Warm | Empathetic and gentle"></textarea>
+      <div class="hint" data-i18n="stylesHint">How to speak this time. Pick one in the panel dropdown; persona still applies.</div>
+    </div>
+  </div>
+
   <button type="submit" data-i18n="saveBtn">Save</button>
 </form>
 <script src="options.js" type="module"></script>
+</body>
+</html>

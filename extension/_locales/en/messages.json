@@ -2,6 +2,12 @@
   "apiKeyLabel": {
     "message": "API Key"
   },
+  "apiSection": {
+    "message": "Local API"
+  },
+  "baseUrlHint": {
+    "message": "Without /v1 suffix. Only 127.0.0.1 or localhost allowed."
+  },
   "baseUrlLabel": {
     "message": "Base URL"
   },
@@ -62,8 +68,14 @@
   "modelPlaceholder": {
     "message": "dewu/qwen4-max"
   },
+  "optionsSub": {
+    "message": "Fully local. Your data only goes to the address you configure below."
+  },
   "optionsTitle": {
     "message": "cow-x Settings"
+  },
+  "personaHint": {
+    "message": "Who you are. Applied to every generation."
   },
   "personaLabel": {
     "message": "My Persona (generate replies matching this identity)"
@@ -82,6 +94,9 @@
   },
   "styleLabel": {
     "message": "Reply Style"
+  },
+  "stylesHint": {
+    "message": "How to speak this time. Pick one in the panel dropdown; persona still applies."
   },
   "stylesLabel": {
     "message": "Reply Styles (one per line: name | prompt)"
