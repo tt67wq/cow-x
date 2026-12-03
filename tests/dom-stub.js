@@ -28,7 +28,13 @@ class Node {
       if (this._match(c, sel)) out.push(c);
       out.push(...c.querySelectorAll(sel));
     }
-    return out;
+    // 模拟真实 NodeList：可迭代/有 length/可索引，但没有数组方法（find/indexOf/map）
+    const nl = Object.create(null);
+    out.forEach((n, i) => { nl[i] = n; });
+    nl.length = out.length;
+    nl[Symbol.iterator] = function* () { for (let i = 0; i < this.length; i++) yield this[i]; };
+    nl.forEach = (fn) => out.forEach(fn);
+    return nl;
   }
 
   _match(node, sel) {

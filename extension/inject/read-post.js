@@ -9,7 +9,7 @@
 function extractPost(rootEl) {
   if (!rootEl || typeof rootEl.querySelector !== 'function') return null;
   // 所有帖子（article[data-testid="tweet"]）
-  const allTweets = rootEl.querySelectorAll('[data-testid="tweet"]');
+  const allTweets = Array.from(rootEl.querySelectorAll('[data-testid="tweet"]')); // NodeList 无数组方法
   // 无 testid（ego-lite 等浏览器剥掉 data-testid）：降级用 article + lang[dir] 结构
   if (!allTweets.length) {
     const textEl = rootEl.querySelector('[data-testid="tweetText"]');
