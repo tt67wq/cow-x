@@ -12,7 +12,7 @@ test('icons 16/48/128 PNG 尺寸正确', () => {
   }
 });
 test('manifest icons + action.default_icon 接线', () => {
-  const m = JSON.parse(readFileSync(new URL('../../extension/manifest.json', import.meta.url), 'utf8'));
+  const m = JSON.parse(readFileSync(new URL('../extension/manifest.json', import.meta.url), 'utf8'));
   assert.equal(m.icons['16'], 'icons/icon16.png');
   assert.equal(m.icons['48'], 'icons/icon48.png');
   assert.equal(m.icons['128'], 'icons/icon128.png');
