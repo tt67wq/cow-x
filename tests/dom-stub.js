@@ -9,6 +9,10 @@ class Node {
     return this._text + this.children.map(c => c.textContent).join('');
   }
 
+  getAttribute(name) {
+    return name in this.attrs ? this.attrs[name] : null;
+  }
+
   querySelector(sel) {
     for (const c of this.children) {
       if (this._match(c, sel)) return c;
