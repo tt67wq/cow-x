@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const read = (p) => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
+const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 
 test('en 与 zh_CN 语言包键集一致且非空', () => {
   const en = JSON.parse(read('extension/_locales/en/messages.json'));
