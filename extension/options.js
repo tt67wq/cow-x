@@ -4,7 +4,17 @@ import { readConfig, writeConfig } from './lib/storage.js';
 
 const $ = s => document.querySelector(s);
 
+function initI18n() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = chrome.i18n.getMessage(el.dataset.i18n);
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    el.placeholder = chrome.i18n.getMessage(el.dataset.i18nPlaceholder);
+  });
+}
+
 async function load() {
+  initI18n();
   const c = await readConfig(chrome);
   $('[name=baseUrl]').value = c.baseUrl;
   $('[name=model]').value = c.model;
@@ -23,7 +33,7 @@ $('form').addEventListener('submit', async e => {
   });
   if (!result.ok) { alert(result.error); return; }
   await writeConfig(chrome, result.payload);
-  alert('已保存');
+  alert(chrome.i18n.getMessage('saved'));
 });
 
 load();

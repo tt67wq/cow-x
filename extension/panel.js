@@ -9,14 +9,24 @@ const cardsDiv = $('candidates');
 const copiedTip = $('copied-tip');
 const errorDiv = $('error');
 
+function initI18n() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = chrome.i18n.getMessage(el.dataset.i18n);
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    el.placeholder = chrome.i18n.getMessage(el.dataset.i18nPlaceholder);
+  });
+}
+
 async function init() {
+  initI18n();
   try {
     const cfg = await readConfig(chrome);
     const styles = Array.isArray(cfg.styles) ? cfg.styles.filter(Boolean) : [];
     styleSelect.innerHTML = styles.length
       ? styles.map((s, i) => '<option value="' + esc(s) + '"' + (i === 0 ? ' selected' : '') + '>' + esc(s) + '</option>').join('')
-      : '<option value="">默认</option>';
-  } catch { /* storage 不可用时降级 */ }
+      : '<option value="">' + esc(chrome.i18n.getMessage('styleDefault')) + '</option>';
+  } catch { /* graceful degrade when storage unavailable */ }
 }
 
 function esc(s) {
@@ -31,7 +41,9 @@ function showError(msg) {
 
 function setLoading(loading) {
   generateBtn.disabled = loading;
-  generateBtn.innerHTML = loading ? '<span class="spinner"></span>生成中…' : '生成 3 条候选';
+  generateBtn.innerHTML = loading
+    ? '<span class="spinner"></span>' + esc(chrome.i18n.getMessage('generating'))
+    : esc(chrome.i18n.getMessage('generateBtn'));
 }
 
 function renderCandidates(list) {
@@ -49,7 +61,7 @@ function renderCandidates(list) {
         card.classList.add('picked');
         copiedTip.classList.remove('hidden');
       } catch (e) {
-        showError('复制失败：' + (e.message || e));
+        showError(chrome.i18n.getMessage('copyFailed') + (e.message || e));
       }
     });
     cardsDiv.appendChild(card);
@@ -66,10 +78,10 @@ generateBtn.addEventListener('click', async () => {
     if (response.success && Array.isArray(response.candidates)) {
       renderCandidates(response.candidates);
     } else {
-      showError(response.error || '生成失败');
+      showError(response.error || chrome.i18n.getMessage('generateFailed'));
     }
   } catch (e) {
-    showError(e.message || '连接 background 失败，请确认插件已加载');
+    showError(e.message || chrome.i18n.getMessage('bgConnectFailed'));
   } finally {
     setLoading(false);
   }
