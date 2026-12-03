@@ -1,18 +1,13 @@
-// cow-x side panel — T-10: 统一 storage 区域
-import { makeGenerateMsg, makeFillMsg } from './lib/messages.js';
+// cow-x panel：3 候选卡片，点选即复制（非中文附译文）
+import { makeGenerateMsg } from './lib/messages.js';
 import { readConfig } from './lib/storage.js';
 
 const $ = (id) => document.getElementById(id);
 const styleSelect = $('style-select');
-const ideaInput = $('idea-input');
 const generateBtn = $('generate-btn');
-const draftArea = $('draft-area');
-const fillBtn = $('fill-btn');
+const cardsDiv = $('candidates');
+const copiedTip = $('copied-tip');
 const errorDiv = $('error');
-
-let draft = '';
-
-// --- init ---
 
 async function init() {
   try {
@@ -21,9 +16,7 @@ async function init() {
     styleSelect.innerHTML = styles.length
       ? styles.map((s, i) => '<option value="' + esc(s) + '"' + (i === 0 ? ' selected' : '') + '>' + esc(s) + '</option>').join('')
       : '<option value="">默认</option>';
-  } catch {
-    // storage 不可用时降级
-  }
+  } catch { /* storage 不可用时降级 */ }
 }
 
 function esc(s) {
@@ -33,37 +26,45 @@ function esc(s) {
 function showError(msg) {
   errorDiv.textContent = msg;
   errorDiv.style.display = 'block';
-  setTimeout(() => { errorDiv.style.display = 'none'; }, 6000);
+  setTimeout(() => { errorDiv.style.display = 'none'; }, 8000);
 }
 
 function setLoading(loading) {
   generateBtn.disabled = loading;
-  generateBtn.innerHTML = loading
-    ? '<span class="spinner"></span>生成中…'
-    : '生成回复草稿';
+  generateBtn.innerHTML = loading ? '<span class="spinner"></span>生成中…' : '生成 3 条候选';
 }
 
-// --- events ---
+function renderCandidates(list) {
+  cardsDiv.innerHTML = '';
+  list.forEach((c) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = '<div class="text">' + esc(c.text) + '</div>'
+      + (c.zh ? '<div class="zh">' + esc(c.zh) + '</div>' : '')
+      + '<div class="reason">' + esc(c.reason) + '</div>';
+    card.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(c.text);
+        cardsDiv.querySelectorAll('.card').forEach(x => x.classList.remove('picked'));
+        card.classList.add('picked');
+        copiedTip.classList.remove('hidden');
+      } catch (e) {
+        showError('复制失败：' + (e.message || e));
+      }
+    });
+    cardsDiv.appendChild(card);
+  });
+}
 
 generateBtn.addEventListener('click', async () => {
-  const style = styleSelect.value;
-  const idea = ideaInput.value.trim();
-
   setLoading(true);
   errorDiv.style.display = 'none';
-  draftArea.classList.add('hidden');
-  fillBtn.classList.add('hidden');
-  draft = '';
-
+  cardsDiv.innerHTML = '';
+  copiedTip.classList.add('hidden');
   try {
-    const response = await chrome.runtime.sendMessage(
-      makeGenerateMsg({ style, idea }),
-    );
-    if (response.success) {
-      draft = response.draft;
-      draftArea.textContent = draft;
-      draftArea.classList.remove('hidden');
-      fillBtn.classList.remove('hidden');
+    const response = await chrome.runtime.sendMessage(makeGenerateMsg({ style: styleSelect.value }));
+    if (response.success && Array.isArray(response.candidates)) {
+      renderCandidates(response.candidates);
     } else {
       showError(response.error || '生成失败');
     }
@@ -71,30 +72,6 @@ generateBtn.addEventListener('click', async () => {
     showError(e.message || '连接 background 失败，请确认插件已加载');
   } finally {
     setLoading(false);
-  }
-});
-
-fillBtn.addEventListener('click', async () => {
-  if (!draft) return;
-  fillBtn.disabled = true;
-  fillBtn.innerHTML = '<span class="spinner"></span>填入中…';
-
-  try {
-    const response = await chrome.runtime.sendMessage(
-      makeFillMsg({ draft }),
-    );
-    if (response.success) {
-      fillBtn.innerHTML = '<span class="status-ok">✓ 已填入</span>';
-      fillBtn.disabled = true;
-    } else {
-      showError(response.error || '填入失败');
-      fillBtn.disabled = false;
-      fillBtn.textContent = '填入回复框';
-    }
-  } catch (e) {
-    showError(e.message || '填入失败');
-    fillBtn.disabled = false;
-    fillBtn.textContent = '填入回复框';
   }
 });
 

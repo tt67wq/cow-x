@@ -1,5 +1,5 @@
 // cow-x background service worker — T-5 总装 / T-9 去 issue-5
-import { generate } from './lib/generate.js';
+import { generateCandidates } from './lib/generate.js';
 import { readConfig } from './lib/storage.js';
 import { validateMsg } from './lib/messages.js';
 
@@ -58,12 +58,12 @@ async function handleGenerate(msg, sendResponse) {
 
     const cfg = await readConfig(chrome);
 
-    const draft = await generate(
-      { post: post.text, style: msg.style, idea: msg.idea },
+    const candidates = await generateCandidates(
+      { post: post.text, style: msg.style },
       cfg,
     );
 
-    sendResponse({ success: true, draft });
+    sendResponse({ success: true, candidates });
   } catch (e) {
     sendResponse({ success: false, error: e.message });
   }

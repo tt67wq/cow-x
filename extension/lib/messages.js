@@ -6,7 +6,7 @@
  * @returns {{ type: 'generate', style: string, idea: string }}
  */
 export function makeGenerateMsg({ style, idea }) {
-  return { type: 'generate', style, idea };
+  return { type: 'generate', style, idea: idea || '' };
 }
 
 /**
