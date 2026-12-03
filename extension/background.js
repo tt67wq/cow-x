@@ -18,11 +18,10 @@ async function callInPage(tabId, name, args = []) {
   return result?.result;
 }
 
-// 点工具栏图标直接打开侧边栏（setPanelBehavior + onClicked 双保险）
-chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
-chrome.action.onClicked.addListener((tab) => {
-  chrome.sidePanel.open({ windowId: tab.windowId }).catch(() => {});
-});
+// 真 Chrome 走侧边栏；无 sidePanel API 的浏览器（ego-lite）走 action popup（manifest default_popup）
+if (chrome.sidePanel) {
+  chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
+}
 
 // --- 消息路由 ---
 

@@ -14,7 +14,8 @@
     "http://localhost/*"
   ],
   "action": {
-    "default_title": "cow-x"
+    "default_title": "cow-x",
+    "default_popup": "panel.html"
   },
   "background": {
     "service_worker": "background.js",
