@@ -62,7 +62,7 @@ test('无 tabindex 时降级取最后一条 tweet（时间线场景）', () => {
 
 test('read-post.js 注册 globalThis.cowX.extractPost', () => {
   const src = readFileSync(join(__dirname, '..', 'extension', 'inject', 'read-post.js'), 'utf-8');
-  assert.match(src, /globalThis\.cowX\s*=\s*Object\.assign\(globalThis\.cowX\s*\|\|\s*\{\},\s*\{\s*extractPost\s*\}\)/);
+  assert.match(src, /globalThis\.cowX\s*=\s*Object\.assign\(globalThis\.cowX\s*\|\|\s*\{\},\s*\{[^}]*\bextractPost\b[^}]*\}\)/);
 });
 
 test('fill-reply.js 注册 globalThis.cowX.fillReply', () => {
