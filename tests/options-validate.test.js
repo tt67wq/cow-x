@@ -8,8 +8,8 @@ test('合法本机地址通过', () => {
   assert.equal(r.ok, true);
   assert.equal(r.payload.baseUrl, 'http://127.0.0.1:11434');
 });
-test('远程地址拒绝且不产出 payload', () => {
-  const r = buildSavePayload({ baseUrl: 'https://evil.example.com', model: 'm', apiKey: '' });
+test('明文远程 http 拒绝且不产出 payload', () => {
+  const r = buildSavePayload({ baseUrl: 'http://evil.example.com', model: 'm', apiKey: '' });
   assert.equal(r.ok, false);
   assert.ok(r.error);
   assert.equal(r.payload, undefined);

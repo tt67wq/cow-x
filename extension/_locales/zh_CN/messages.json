@@ -6,10 +6,10 @@
     "message": "API Key"
   },
   "apiSection": {
-    "message": "本地 API"
+    "message": "API"
   },
   "baseUrlHint": {
-    "message": "不带 /v1 后缀；只允许 127.0.0.1 或 localhost。"
+    "message": "不带 /v1 后缀。https 云 API 或本机 http（127.0.0.1/localhost）均可。"
   },
   "baseUrlLabel": {
     "message": "Base URL"
@@ -33,7 +33,7 @@
     "message": "填入失败"
   },
   "errInvalidBaseUrl": {
-    "message": "只允许本机地址 (127.0.0.1 或 localhost)"
+    "message": "地址无效：https 任意地址可用，http 仅限本机"
   },
   "errInvalidMessage": {
     "message": "无效消息"
@@ -75,7 +75,7 @@
     "message": "dewu/qwen4-max"
   },
   "optionsSub": {
-    "message": "完全本地运行，数据只发往你在下方配置的地址。"
+    "message": "帖子内容与人设只发往你在下方配置的 API 地址。"
   },
   "optionsTitle": {
     "message": "cow-x 设置"

@@ -14,7 +14,8 @@
     "http://127.0.0.1/*",
     "http://localhost/*",
     "https://x.com/*",
-    "https://twitter.com/*"
+    "https://twitter.com/*",
+    "https://*/*"
   ],
   "action": {
     "default_title": "cow-x",

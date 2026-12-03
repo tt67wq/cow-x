@@ -8,10 +8,11 @@ test('默认值与去尾斜杠', () => {
   assert.equal(c.baseUrl, 'http://127.0.0.1:11434');
   assert.ok(Array.isArray(c.personas));
 });
-test('只放行本机地址', () => {
+test('https 任意主机放行，http 仅本机', () => {
   assert.equal(validateBaseUrl('http://127.0.0.1:11434'), true);
   assert.equal(validateBaseUrl('http://localhost:1234'), true);
-  assert.equal(validateBaseUrl('https://evil.example.com'), false);
+  assert.equal(validateBaseUrl('https://api.openai.com'), true);
+  assert.equal(validateBaseUrl('http://evil.example.com'), false);
 });
 test('personas 容错', () => {
   assert.deepEqual(normalizeConfig({ personas: 'bad' }).personas, []);

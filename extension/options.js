@@ -41,7 +41,7 @@ $('form').addEventListener('submit', async e => {
       text: el.querySelector('.p-text').value,
     }))),
   });
-  if (!result.ok) { alert(msg('errInvalidBaseUrl', 'Only local addresses (127.0.0.1 or localhost) are allowed')); return; }
+  if (!result.ok) { alert(msg('errInvalidBaseUrl', 'Invalid URL: any https address works; http only on 127.0.0.1 or localhost')); return; }
   await writeConfig(chrome, result.payload);
   alert(msg('saved', 'Saved'));
 });
