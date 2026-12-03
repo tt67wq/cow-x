@@ -13,8 +13,12 @@
     "http://127.0.0.1/*",
     "http://localhost/*"
   ],
+  "action": {
+    "default_title": "cow-x"
+  },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "type": "module"
   },
   "side_panel": {
     "default_path": "panel.html"

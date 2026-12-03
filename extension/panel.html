@@ -1,4 +1,65 @@
 <!doctype html>
+<html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <title>cow-x</title>
-<script src="panel.js" type="module"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px; color: #0f1419; background: #fff; padding: 16px;
+  }
+  label { display: block; margin: 12px 0 4px; font-weight: 600; font-size: 13px; color: #536471; }
+  select, textarea, button {
+    width: 100%; padding: 8px 12px; font: inherit; border: 1px solid #cfd9de; border-radius: 16px;
+    outline: none; transition: border-color 0.15s;
+  }
+  select:focus, textarea:focus { border-color: #1d9bf0; }
+  textarea { resize: vertical; min-height: 72px; }
+  button {
+    margin-top: 12px; font-weight: 600; cursor: pointer; background: #1d9bf0; color: #fff;
+    border-color: transparent; padding: 10px; border-radius: 20px; display: flex;
+    align-items: center; justify-content: center; gap: 6px;
+  }
+  button:hover { background: #1a8cd8; }
+  button:disabled { background: #8ecdf8; cursor: not-allowed; }
+  #draft-area {
+    white-space: pre-wrap; border: 1px solid #cfd9de; border-radius: 12px;
+    padding: 12px; margin-top: 12px; min-height: 80px; background: #f7f9f9;
+    line-height: 1.5; font-size: 14px;
+  }
+  #error {
+    color: #f4212e; margin-top: 8px; font-size: 13px; display: none;
+    padding: 8px 12px; background: #fef0f0; border-radius: 8px;
+  }
+  .hidden { display: none !important; }
+  .spinner {
+    display: inline-block; width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff;
+    border-radius: 50%; animation: spin 0.6s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .status-ok { color: #00ba7c; font-weight: 600; }
+</style>
+</head>
+<body>
+
+  <label for="style-select">回复风格</label>
+  <select id="style-select">
+    <option value="">默认</option>
+  </select>
+
+  <label for="idea-input">我的思路（可选）</label>
+  <textarea id="idea-input" placeholder="想强调的角度、语气或要点…"></textarea>
+
+  <button id="generate-btn">生成回复草稿</button>
+
+  <div id="draft-area" class="hidden"></div>
+
+  <button id="fill-btn" class="hidden">填入回复框</button>
+
+  <div id="error"></div>
+
+  <script src="panel.js" type="module"></script>
+</body>
+</html>
