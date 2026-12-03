@@ -10,16 +10,14 @@ function extractPost(rootEl) {
   if (!rootEl || typeof rootEl.querySelector !== 'function') return null;
   // 所有帖子（article[data-testid="tweet"]）
   const allTweets = rootEl.querySelectorAll('[data-testid="tweet"]');
-  // 无 article 包裹时，直接查找 tweetText（简化 mock / 单帖场景）
+  // 无 testid（ego-lite 等浏览器剥掉 data-testid）：降级用 article + lang[dir] 结构
   if (!allTweets.length) {
     const textEl = rootEl.querySelector('[data-testid="tweetText"]');
-    if (!textEl) return null;
-    const authorEl = rootEl.querySelector('[data-testid="User-Name"]');
-    return {
-      text: textEl.textContent.trim(),
-      author: authorEl ? authorEl.textContent.trim() : '',
-      context: [],
-    };
+    if (textEl) {
+      const authorEl = rootEl.querySelector('[data-testid="User-Name"]');
+      return { text: textEl.textContent.trim(), author: authorEl ? authorEl.textContent.trim() : '', context: [] };
+    }
+    return extractFromArticles(rootEl);
   }
   // 主帖：详情页主帖 article 带 tabindex="-1"（回复没有），避免被排在主帖之后的回复干扰（ISSUE-4）
   // shortcut: X 改版可能移除 tabindex，届时 fallback 到旧行为（最后一条 tweet），需回归 ISSUE-4
@@ -42,6 +40,25 @@ function extractPost(rootEl) {
 }
 
 // files 注入入口：注册到页面全局，供 executeScript func 二次调用（幂等）
+// 无 data-testid 的降级路径：article 即帖子；正文 = lang[dir] 块；作者 = 主页链接文本
+// shortcut: 依赖 X 的 lang/dir 正文标记与 /status/ 链接结构，改版需回归
+function extractFromArticles(rootEl) {
+  const arts = Array.from(rootEl.querySelectorAll('article'));
+  if (!arts.length) return null;
+  const main = arts.find(a => a.getAttribute('tabindex') === '-1') || arts[0];
+  const textOf = (a) => Array.from(a.querySelectorAll('[lang][dir]'))
+    .map(e => e.textContent.trim()).filter(Boolean).join('');
+  const authorOf = (a) => {
+    const link = Array.from(a.querySelectorAll('a[href]'))
+      .find(x => /^\/[A-Za-z0-9_]+$/.test(x.getAttribute('href') || ''));
+    return link ? link.textContent.trim() : '';
+  };
+  const text = textOf(main);
+  if (!text) return null;
+  const idx = arts.indexOf(main);
+  return { text, author: authorOf(main), context: arts.slice(0, idx).map(textOf).filter(Boolean) };
+}
+
 // 诊断：读不到帖子时回报页面真实结构（testid 分布 + article 数）
 function diagnosePage(rootEl) {
   const root = rootEl || document;

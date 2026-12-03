@@ -32,12 +32,15 @@ class Node {
   }
 
   _match(node, sel) {
-    // [attr], [attr="val"]
+    // [attr], [attr="val"]，含多属性串联 [lang][dir]
     if (sel.startsWith('[')) {
-      const m = sel.match(/^\[([\w-]+)(?:="([^"]*)")?\]$/);
-      if (!m) return false;
-      const [, attr, val] = m;
-      return val !== undefined ? node.attrs[attr] === val : attr in node.attrs;
+      const parts = sel.match(/\[[\w-]+(?:="[^"]*")?\]/g);
+      if (!parts || parts.join('') !== sel) return false;
+      return parts.every(part => {
+        const m = part.match(/^\[([\w-]+)(?:="([^"]*)")?\]$/);
+        const [, attr, val] = m;
+        return val !== undefined ? node.attrs[attr] === val : attr in node.attrs;
+      });
     }
     // tag[attr="val"] 组合，如 article[data-testid="tweet"][tabindex="-1"]
     const combo = sel.match(/^([\w-]+)((?:\[[\w-]+(?:="[^"]*")?\])+)$/);
