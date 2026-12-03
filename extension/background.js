@@ -13,7 +13,7 @@ async function callInPage(tabId, name, args = []) {
   const [result] = await chrome.scripting.executeScript({
     target: { tabId },
     func: (n, a) => globalThis.cowX[n](a ?? document),
-    args: [name, args[0]],
+    args: args[0] === undefined ? [name] : [name, args[0]], // args 数组禁止 undefined 元素
   });
   return result?.result;
 }
