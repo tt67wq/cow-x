@@ -39,3 +39,6 @@ export function extractPost(rootEl) {
   }
   return { text, author, context };
 }
+
+// files 注入入口：注册到页面全局，供 executeScript func 二次调用（幂等）
+globalThis.cowX = Object.assign(globalThis.cowX || {}, { extractPost });

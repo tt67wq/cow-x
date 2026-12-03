@@ -20,3 +20,5 @@ export function fillReply(draft) {
   document.execCommand('insertText', false, draft);
   return { success: true };
 }
+// files 注入入口：注册到页面全局，供 executeScript func 二次调用（幂等）
+globalThis.cowX = Object.assign(globalThis.cowX || {}, { fillReply });
