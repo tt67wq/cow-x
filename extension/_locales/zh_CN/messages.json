@@ -1,21 +1,15 @@
 {
-  "extName": {
-    "message": "cow-x"
+  "apiKeyLabel": {
+    "message": "API Key"
   },
-  "extDescription": {
-    "message": "纯本地 Chrome 插件：X 页面读取 + 本地 API 回复草稿"
+  "baseUrlLabel": {
+    "message": "Base URL"
   },
-  "styleLabel": {
-    "message": "回复风格"
+  "baseUrlPlaceholder": {
+    "message": "http://127.0.0.1:3425"
   },
-  "styleDefault": {
-    "message": "默认"
-  },
-  "generateBtn": {
-    "message": "生成 3 条候选"
-  },
-  "generating": {
-    "message": "生成中…"
+  "bgConnectFailed": {
+    "message": "连接 background 失败，请确认插件已加载"
   },
   "copiedTip": {
     "message": "已复制，去回复框粘贴即可"
@@ -23,23 +17,47 @@
   "copyFailed": {
     "message": "复制失败："
   },
+  "errFillFailed": {
+    "message": "填入失败"
+  },
+  "errInvalidBaseUrl": {
+    "message": "只允许本机地址 (127.0.0.1 或 localhost)"
+  },
+  "errInvalidMessage": {
+    "message": "无效消息"
+  },
+  "errNoActiveTab": {
+    "message": "无活动标签页"
+  },
+  "errReadPostFailed": {
+    "message": "无法读取帖子 | 诊断: "
+  },
+  "errUnknownMsgType": {
+    "message": "未知消息类型"
+  },
+  "extDescription": {
+    "message": "纯本地 Chrome 插件：X 页面读取 + 本地 API 回复草稿"
+  },
+  "extName": {
+    "message": "cow-x"
+  },
+  "generateBtn": {
+    "message": "生成 3 条候选"
+  },
   "generateFailed": {
     "message": "生成失败"
   },
-  "bgConnectFailed": {
-    "message": "连接 background 失败，请确认插件已加载"
-  },
-  "optionsTitle": {
-    "message": "cow-x 设置"
-  },
-  "baseUrlLabel": {
-    "message": "Base URL"
+  "generating": {
+    "message": "生成中…"
   },
   "modelLabel": {
     "message": "Model"
   },
-  "apiKeyLabel": {
-    "message": "API Key"
+  "modelPlaceholder": {
+    "message": "dewu/qwen4-max"
+  },
+  "optionsTitle": {
+    "message": "cow-x 设置"
   },
   "personaLabel": {
     "message": "我的人设（生成回复时贴合此身份）"
@@ -53,25 +71,10 @@
   "saved": {
     "message": "已保存"
   },
-  "errInvalidMessage": {
-    "message": "无效消息"
+  "styleDefault": {
+    "message": "默认"
   },
-  "errUnknownMsgType": {
-    "message": "未知消息类型"
-  },
-  "errNoActiveTab": {
-    "message": "无活动标签页"
-  },
-  "errReadPostFailed": {
-    "message": "无法读取帖子 | 诊断: "
-  },
-  "errFillFailed": {
-    "message": "填入失败"
-  },
-  "baseUrlPlaceholder": {
-    "message": "http://127.0.0.1:3425"
-  },
-  "modelPlaceholder": {
-    "message": "dewu/qwen4-max"
+  "styleLabel": {
+    "message": "回复风格"
   }
 }

@@ -1,21 +1,15 @@
 {
-  "extName": {
-    "message": "cow-x"
+  "apiKeyLabel": {
+    "message": "API Key"
   },
-  "extDescription": {
-    "message": "Local Chrome extension: read X posts + local API reply drafts"
+  "baseUrlLabel": {
+    "message": "Base URL"
   },
-  "styleLabel": {
-    "message": "Reply Style"
+  "baseUrlPlaceholder": {
+    "message": "http://127.0.0.1:3425"
   },
-  "styleDefault": {
-    "message": "Default"
-  },
-  "generateBtn": {
-    "message": "Generate 3 candidates"
-  },
-  "generating": {
-    "message": "Generating…"
+  "bgConnectFailed": {
+    "message": "Connection to background failed. Please ensure the extension is loaded."
   },
   "copiedTip": {
     "message": "Copied! Paste it in the reply box."
@@ -23,23 +17,47 @@
   "copyFailed": {
     "message": "Copy failed: "
   },
+  "errFillFailed": {
+    "message": "Fill failed"
+  },
+  "errInvalidBaseUrl": {
+    "message": "Only local addresses (127.0.0.1 or localhost) are allowed"
+  },
+  "errInvalidMessage": {
+    "message": "invalid message"
+  },
+  "errNoActiveTab": {
+    "message": "no active tab"
+  },
+  "errReadPostFailed": {
+    "message": "Unable to read post | diagnostic: "
+  },
+  "errUnknownMsgType": {
+    "message": "unknown message type"
+  },
+  "extDescription": {
+    "message": "Local Chrome extension: read X posts + local API reply drafts"
+  },
+  "extName": {
+    "message": "cow-x"
+  },
+  "generateBtn": {
+    "message": "Generate 3 candidates"
+  },
   "generateFailed": {
     "message": "Generation failed"
   },
-  "bgConnectFailed": {
-    "message": "Connection to background failed. Please ensure the extension is loaded."
-  },
-  "optionsTitle": {
-    "message": "cow-x Settings"
-  },
-  "baseUrlLabel": {
-    "message": "Base URL"
+  "generating": {
+    "message": "Generating…"
   },
   "modelLabel": {
     "message": "Model"
   },
-  "apiKeyLabel": {
-    "message": "API Key"
+  "modelPlaceholder": {
+    "message": "dewu/qwen4-max"
+  },
+  "optionsTitle": {
+    "message": "cow-x Settings"
   },
   "personaLabel": {
     "message": "My Persona (generate replies matching this identity)"
@@ -53,25 +71,10 @@
   "saved": {
     "message": "Saved"
   },
-  "errInvalidMessage": {
-    "message": "invalid message"
+  "styleDefault": {
+    "message": "Default"
   },
-  "errUnknownMsgType": {
-    "message": "unknown message type"
-  },
-  "errNoActiveTab": {
-    "message": "no active tab"
-  },
-  "errReadPostFailed": {
-    "message": "Unable to read post | diagnostic: "
-  },
-  "errFillFailed": {
-    "message": "Fill failed"
-  },
-  "baseUrlPlaceholder": {
-    "message": "http://127.0.0.1:3425"
-  },
-  "modelPlaceholder": {
-    "message": "dewu/qwen4-max"
+  "styleLabel": {
+    "message": "Reply Style"
   }
 }
