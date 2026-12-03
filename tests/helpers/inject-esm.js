@@ -9,4 +9,7 @@ function load(name) {
   return ctx.cowX;
 }
 export const { extractPost } = load('read-post.js');
-export const { fillReply, planFill } = load('fill-reply.js');
+const fr = load('fill-reply.js');
+export const fillReply = fr.fillReply;
+// vm 跨 realm 对象原型不同，strict deepEqual 会挂；包一层 clone 回本 realm
+export const planFill = (...a) => structuredClone(fr.planFill(...a));
