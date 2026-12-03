@@ -1,6 +1,6 @@
 // cow-x options — T-10: 统一 storage 区域
 import { normalizeConfig, buildSavePayload } from './lib/config.js';
-import { parsePersonas, serializePersonas } from './lib/personas-text.js';
+import { collectPersonas } from './lib/personas-text.js';
 import { readConfig, writeConfig } from './lib/storage.js';
 
 const $ = s => document.querySelector(s);
@@ -25,7 +25,8 @@ async function load() {
   $('[name=baseUrl]').value = c.baseUrl;
   $('[name=model]').value = c.model;
   $('[name=apiKey]').value = c.apiKey;
-  $('[name=personas]').value = serializePersonas(c.personas);
+  for (const p of c.personas) addPersonaCard(p.name, p.text);
+  if (!c.personas.length) addPersonaCard('', '');
 }
 
 $('form').addEventListener('submit', async e => {
@@ -35,11 +36,40 @@ $('form').addEventListener('submit', async e => {
     baseUrl: fd.get('baseUrl'),
     model: fd.get('model'),
     apiKey: fd.get('apiKey'),
-    personas: parsePersonas(fd.get('personas')),
+    personas: collectPersonas([...document.querySelectorAll('.persona-item')].map(el => ({
+      name: el.querySelector('.p-name').value,
+      text: el.querySelector('.p-text').value,
+    }))),
   });
   if (!result.ok) { alert(msg('errInvalidBaseUrl', 'Only local addresses (127.0.0.1 or localhost) are allowed')); return; }
   await writeConfig(chrome, result.payload);
   alert(msg('saved', 'Saved'));
 });
+
+function addPersonaCard(name, text) {
+  const div = document.createElement('div');
+  div.className = 'persona-item';
+  const row = document.createElement('div');
+  row.className = 'row';
+  const nameInput = document.createElement('input');
+  nameInput.className = 'p-name';
+  nameInput.placeholder = msg('personaNamePlaceholder', 'Persona name');
+  nameInput.value = name;
+  const del = document.createElement('button');
+  del.type = 'button';
+  del.className = 'del-persona';
+  del.textContent = msg('delPersonaBtn', 'Delete');
+  del.addEventListener('click', () => div.remove());
+  row.append(nameInput, del);
+  const ta = document.createElement('textarea');
+  ta.className = 'p-text';
+  ta.rows = 6;
+  ta.placeholder = msg('personaTextPlaceholder', 'Identity, tone and reply strategy...');
+  ta.value = text;
+  div.append(row, ta);
+  $('#persona-list').append(div);
+}
+
+$('#add-persona').addEventListener('click', () => addPersonaCard('', ''));
 
 load();

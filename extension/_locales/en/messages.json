@@ -1,4 +1,7 @@
 {
+  "addPersonaBtn": {
+    "message": "+ Add persona"
+  },
   "apiKeyLabel": {
     "message": "API Key"
   },
@@ -22,6 +25,9 @@
   },
   "copyFailed": {
     "message": "Copy failed: "
+  },
+  "delPersonaBtn": {
+    "message": "Delete"
   },
   "errFillFailed": {
     "message": "Fill failed"
@@ -77,17 +83,20 @@
   "personaDefault": {
     "message": "Default"
   },
+  "personaNamePlaceholder": {
+    "message": "Persona name"
+  },
   "personaSelectLabel": {
     "message": "Persona"
+  },
+  "personaTextPlaceholder": {
+    "message": "Identity, tone and reply strategy..."
   },
   "personasHint": {
     "message": "Each persona carries its own style and strategy. Pick one in the panel dropdown."
   },
   "personasLabel": {
-    "message": "My Personas (=== name starts a new persona)"
-  },
-  "personasPlaceholder": {
-    "message": "=== Tarot fan\nGentle, self-deprecating...\n\n=== Snarky dev\nSharp tech jokes..."
+    "message": "My Personas"
   },
   "saveBtn": {
     "message": "Save"

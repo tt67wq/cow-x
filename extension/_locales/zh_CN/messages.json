@@ -1,4 +1,7 @@
 {
+  "addPersonaBtn": {
+    "message": "+ 添加人设"
+  },
   "apiKeyLabel": {
     "message": "API Key"
   },
@@ -22,6 +25,9 @@
   },
   "copyFailed": {
     "message": "复制失败："
+  },
+  "delPersonaBtn": {
+    "message": "删除"
   },
   "errFillFailed": {
     "message": "填入失败"
@@ -77,17 +83,20 @@
   "personaDefault": {
     "message": "默认"
   },
+  "personaNamePlaceholder": {
+    "message": "人设名称"
+  },
   "personaSelectLabel": {
     "message": "人设"
+  },
+  "personaTextPlaceholder": {
+    "message": "身份、语气与回复策略……"
   },
   "personasHint": {
     "message": "每个人设自带风格和策略，在面板下拉里选用。"
   },
   "personasLabel": {
-    "message": "我的人设（=== 名称 开启一段新人设）"
-  },
-  "personasPlaceholder": {
-    "message": "=== 塔罗同好\n温和自嘲，共情为主……\n\n=== 毒舌程序员\n技术梗犀利吐槽……"
+    "message": "我的人设"
   },
   "saveBtn": {
     "message": "保存"

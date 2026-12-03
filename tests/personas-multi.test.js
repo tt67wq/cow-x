@@ -33,9 +33,9 @@ test('panel 下拉是 personas（value=name），发送选中人设全文', () =
   assert.match(js, /persona:/);
   assert.ok(!js.includes('styleSelect') || js.includes('personaSelect'));
 });
-test('options 无独立 styles 框，有 personas 编辑框', () => {
+test('options 无 styles 框，人设走结构化编辑器', () => {
   const html = read('extension/options.html');
-  assert.ok(html.includes('name="personas"'));
+  assert.ok(html.includes('persona-list'));
   assert.ok(!html.includes('name="styles"'));
 });
 test('background 用选中 persona 而非 cfg.persona', () => {

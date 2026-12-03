@@ -35,6 +35,13 @@
     transition: background 0.15s;
   }
   button:hover { background: #1a8cd8; }
+  .persona-item { border: 1px solid #cfd9de; border-radius: 12px; padding: 14px; margin-bottom: 12px; background: #f7f9f9; }
+  .persona-item .row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .persona-item .row input { flex: 1; font-weight: 600; }
+  .del-persona { width: auto; padding: 6px 12px; background: #fff; color: #f4212e; border: 1px solid #cfd9de; border-radius: 16px; font-size: 12px; }
+  .del-persona:hover { background: #fef0f0; border-color: #f4212e; }
+  button.secondary { background: #fff; color: #1d9bf0; border: 1px dashed #1d9bf0; margin-bottom: 10px; }
+  button.secondary:hover { background: #eff8ff; }
 </style>
 </head>
 <body>
@@ -60,11 +67,10 @@
   </div>
 
   <div class="card">
-    <h2 data-i18n="personasLabel">My Personas (=== name starts a new persona)</h2>
-    <div class="field">
-      <textarea id="f-personas" name="personas" rows="14" data-i18n-placeholder="personasPlaceholder" placeholder="=== Tarot fan&#10;Gentle, self-deprecating...&#10;&#10;=== Snarky dev&#10;Sharp tech jokes..."></textarea>
-      <div class="hint" data-i18n="personasHint">Each persona carries its own style and strategy. Pick one in the panel dropdown.</div>
-    </div>
+    <h2 data-i18n="personasLabel">My Personas</h2>
+    <div id="persona-list"></div>
+    <button type="button" id="add-persona" class="secondary" data-i18n="addPersonaBtn">+ Add persona</button>
+    <div class="hint" data-i18n="personasHint">Each persona carries its own style and strategy. Pick one in the panel dropdown.</div>
   </div>
 
   <button type="submit" data-i18n="saveBtn">Save</button>
