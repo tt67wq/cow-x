@@ -1,0 +1,66 @@
+// 最小 DOM stub：解析 HTML 为可 querySelector 的树，供测试用。
+class Node {
+  tag = '';
+  attrs = {};
+  children = [];
+  _text = '';
+
+  get textContent() {
+    return this._text + this.children.map(c => c.textContent).join('');
+  }
+
+  querySelector(sel) {
+    for (const c of this.children) {
+      if (this._match(c, sel)) return c;
+      const found = c.querySelector(sel);
+      if (found) return found;
+    }
+    return null;
+  }
+
+  querySelectorAll(sel) {
+    const out = [];
+    for (const c of this.children) {
+      if (this._match(c, sel)) out.push(c);
+      out.push(...c.querySelectorAll(sel));
+    }
+    return out;
+  }
+
+  _match(node, sel) {
+    // #id
+    if (sel.startsWith('#')) return node.attrs.id === sel.slice(1);
+    // [attr], [attr="val"]
+    if (sel.startsWith('[')) {
+      const m = sel.match(/^\[([\w-]+)(?:="([^"]*)")?\]$/);
+      if (!m) return false;
+      const [, attr, val] = m;
+      return val !== undefined ? node.attrs[attr] === val : attr in node.attrs;
+    }
+    return node.tag === sel;
+  }
+}
+
+export function parseHTML(html) {
+  const doc = new Node();
+  doc.tag = '#document';
+  const stack = [doc];
+  const re = /<(\/?)(\w+)([^>]*)>/g;
+  let last = 0, m;
+  while ((m = re.exec(html)) !== null) {
+    const [, closing, tag, attrsStr] = m;
+    const textBefore = html.slice(last, m.index).trim();
+    if (textBefore && stack.length) stack.at(-1)._text += textBefore;
+    if (closing) { stack.pop(); }
+    else {
+      const node = new Node();
+      node.tag = tag;
+      for (const am of attrsStr.matchAll(/([\w-]+)="([^"]*)"/g)) node.attrs[am[1]] = am[2];
+      stack.at(-1).children.push(node);
+      // void elements + self-closing: don't push stack
+      if (!attrsStr.endsWith('/') && !['br','hr','img','input','meta','link'].includes(tag)) stack.push(node);
+    }
+    last = m.index + m[0].length;
+  }
+  return doc;
+}

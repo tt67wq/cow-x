@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<body>
+<!-- 线程容器：含两条上文 + 主帖 -->
+<div id="thread">
+  <!-- 上文 1 -->
+  <article data-testid="tweet">
+    <div data-testid="User-Name">
+      <span>Alice</span>
+      <span>@alice42</span>
+    </div>
+    <div data-testid="tweetText">这是线程的第一条引用帖，提供背景。</div>
+  </article>
+
+  <!-- 上文 2 -->
+  <article data-testid="tweet">
+    <div data-testid="User-Name">
+      <span>Bob</span>
+      <span>@bob_dev</span>
+    </div>
+    <div data-testid="tweetText">第二条上文，继续讨论。</div>
+  </article>
+
+  <!-- 主帖（当前查看的帖子） -->
+  <article data-testid="tweet">
+    <div data-testid="User-Name">
+      <span>Charlie</span>
+      <span>@charlie_x</span>
+    </div>
+    <div data-testid="tweetText">这是主帖正文，包含核心内容。</div>
+  </article>
+</div>
+
+<!-- 空页面的帖子区域（用于空 DOM 测试） -->
+<div id="empty-thread"></div>
+</body>
+</html>
