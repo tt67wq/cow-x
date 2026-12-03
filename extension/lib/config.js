@@ -2,8 +2,8 @@
 // T-7: + buildSavePayload (ISSUE-3)
 
 const DEFAULTS = {
-  baseUrl: 'http://127.0.0.1:11434',
-  model: 'llama3',
+  baseUrl: 'http://127.0.0.1:3425',
+  model: 'dewu/qwen4-max',
 };
 
 /** @param {object} [raw] @returns {{ baseUrl: string, model: string, apiKey: string, styles: string[] }} */
@@ -11,7 +11,7 @@ export function normalizeConfig(raw = {}) {
   return {
     baseUrl: (raw.baseUrl || DEFAULTS.baseUrl).replace(/\/+$/, ''),
     model: raw.model || DEFAULTS.model,
-    apiKey: raw.apiKey || '',
+    apiKey: raw.apiKey || 'magpie',
     styles: Array.isArray(raw.styles) ? raw.styles : [],
   };
 }
