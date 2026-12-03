@@ -4,12 +4,17 @@ import { readConfig, writeConfig } from './lib/storage.js';
 
 const $ = s => document.querySelector(s);
 
+// ego-lite 等浏览器 getMessage 可能返回空串：空值保留 HTML 内置英文文案
+const msg = (key, fallback) => (chrome.i18n?.getMessage(key) || fallback);
+
 function initI18n() {
   document.querySelectorAll('[data-i18n]').forEach(el => {
-    el.textContent = chrome.i18n.getMessage(el.dataset.i18n);
+    const t = chrome.i18n?.getMessage(el.dataset.i18n);
+    if (t) el.textContent = t;
   });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-    el.placeholder = chrome.i18n.getMessage(el.dataset.i18nPlaceholder);
+    const t = chrome.i18n?.getMessage(el.dataset.i18nPlaceholder);
+    if (t) el.placeholder = t;
   });
 }
 
@@ -31,9 +36,9 @@ $('form').addEventListener('submit', async e => {
     apiKey: fd.get('apiKey'),
     persona: fd.get('persona') || '',
   });
-  if (!result.ok) { alert(chrome.i18n.getMessage('errInvalidBaseUrl')); return; }
+  if (!result.ok) { alert(msg('errInvalidBaseUrl', 'Only local addresses (127.0.0.1 or localhost) are allowed')); return; }
   await writeConfig(chrome, result.payload);
-  alert(chrome.i18n.getMessage('saved'));
+  alert(msg('saved', 'Saved'));
 });
 
 load();

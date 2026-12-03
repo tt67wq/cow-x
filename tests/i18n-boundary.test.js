@@ -34,7 +34,7 @@ test('HTML data-i18n / data-i18n-placeholder 引用的键都存在于两语言�
 test('JS getMessage 字面量引用的键都存在于两语言包', () => {
   let n = 0;
   for (const f of jsFiles) {
-    for (const m of read('extension/' + f).matchAll(/getMessage\(\s*['"]([^'"]+)['"]\s*\)/g)) {
+    for (const m of read('extension/' + f).matchAll(/(?:getMessage|msg)\(\s*['"]([^'"]+)['"]\s*\)/g)) {
       n++;
       assert.ok(m[1] in en, f + ' getMessage 缺失键(en): ' + m[1]);
       assert.ok(m[1] in zh, f + ' getMessage 缺失键(zh_CN): ' + m[1]);
@@ -58,7 +58,7 @@ test('background.js 用户可见错误串走 getMessage（源码断言）', () =
   assert.ok(errLines.length >= 6, '应覆盖全部错误出口, 实际 ' + errLines.length);
   for (const l of errLines) {
     // e.message 来自上方已本地化的 throw；result?.reason 为 inject 透传（存量缺口, 见 test-report-S3.md）
-    assert.match(l, /chrome\.i18n\.getMessage\('\w+'\)|e\.message/, '错误串未走 i18n: ' + l.trim());
+    assert.match(l, /(?:chrome\.i18n\??\.getMessage|msg)\('\w+'|e\.message/, '错误串未走 i18n: ' + l.trim());
   }
   assert.ok(!/error:\s*['"`]/.test(src), 'error payload 出现硬编码字面量');
   assert.ok(!/throw new Error\(\s*['"`]/.test(src), 'throw 出现硬编码字面量');

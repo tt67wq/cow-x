@@ -9,12 +9,17 @@ const cardsDiv = $('candidates');
 const copiedTip = $('copied-tip');
 const errorDiv = $('error');
 
+// ego-lite 等浏览器 getMessage 可能返回空串：空值保留 HTML 内置英文文案
+const msg = (key, fallback) => (chrome.i18n?.getMessage(key) || fallback);
+
 function initI18n() {
   document.querySelectorAll('[data-i18n]').forEach(el => {
-    el.textContent = chrome.i18n.getMessage(el.dataset.i18n);
+    const t = chrome.i18n?.getMessage(el.dataset.i18n);
+    if (t) el.textContent = t;
   });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-    el.placeholder = chrome.i18n.getMessage(el.dataset.i18nPlaceholder);
+    const t = chrome.i18n?.getMessage(el.dataset.i18nPlaceholder);
+    if (t) el.placeholder = t;
   });
 }
 
@@ -25,7 +30,7 @@ async function init() {
     const styles = Array.isArray(cfg.styles) ? cfg.styles.filter(Boolean) : [];
     styleSelect.innerHTML = styles.length
       ? styles.map((s, i) => '<option value="' + esc(s) + '"' + (i === 0 ? ' selected' : '') + '>' + esc(s) + '</option>').join('')
-      : '<option value="">' + esc(chrome.i18n.getMessage('styleDefault')) + '</option>';
+      : '<option value="">' + esc(msg('styleDefault', 'Default')) + '</option>';
   } catch { /* graceful degrade when storage unavailable */ }
 }
 
@@ -42,8 +47,8 @@ function showError(msg) {
 function setLoading(loading) {
   generateBtn.disabled = loading;
   generateBtn.innerHTML = loading
-    ? '<span class="spinner"></span>' + esc(chrome.i18n.getMessage('generating'))
-    : esc(chrome.i18n.getMessage('generateBtn'));
+    ? '<span class="spinner"></span>' + esc(msg('generating', 'Generating…'))
+    : esc(msg('generateBtn', 'Generate 3 candidates'));
 }
 
 function renderCandidates(list) {
@@ -61,7 +66,7 @@ function renderCandidates(list) {
         card.classList.add('picked');
         copiedTip.classList.remove('hidden');
       } catch (e) {
-        showError(chrome.i18n.getMessage('copyFailed') + (e.message || e));
+        showError(msg('copyFailed', 'Copy failed: ') + (e.message || e));
       }
     });
     cardsDiv.appendChild(card);
@@ -78,10 +83,10 @@ generateBtn.addEventListener('click', async () => {
     if (response.success && Array.isArray(response.candidates)) {
       renderCandidates(response.candidates);
     } else {
-      showError(response.error || chrome.i18n.getMessage('generateFailed'));
+      showError(response.error || msg('generateFailed', 'Generation failed'));
     }
   } catch (e) {
-    showError(e.message || chrome.i18n.getMessage('bgConnectFailed'));
+    showError(e.message || msg('bgConnectFailed', 'Cannot reach background; is the extension loaded?'));
   } finally {
     setLoading(false);
   }

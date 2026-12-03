@@ -3,6 +3,9 @@ import { generateCandidates } from './lib/generate.js';
 import { readConfig } from './lib/storage.js';
 import { validateMsg } from './lib/messages.js';
 
+// ego-lite getMessage 可能返回空串：英文兜底
+const msg = (key, fallback) => (chrome.i18n?.getMessage(key) || fallback);
+
 // --- 页面注入：先 files 注册 inject/ 模块全局入口，再 func 调用（MV3 files 注入无返回值）---
 
 async function callInPage(tabId, name, args = []) {
@@ -27,7 +30,7 @@ if (chrome.sidePanel) {
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (!validateMsg(msg)) {
-    sendResponse({ success: false, error: chrome.i18n.getMessage('errInvalidMessage') });
+    sendResponse({ success: false, error: msg('errInvalidMessage', 'errInvalidMessage') });
     return false;
   }
 
@@ -41,19 +44,19 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     return true;
   }
 
-  sendResponse({ success: false, error: chrome.i18n.getMessage('errUnknownMsgType') });
+  sendResponse({ success: false, error: msg('errUnknownMsgType', 'unknown message type') });
   return false;
 });
 
 async function handleGenerate(msg, sendResponse) {
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (!tab) throw new Error(chrome.i18n.getMessage('errNoActiveTab'));
+    if (!tab) throw new Error(msg('errNoActiveTab', 'no active tab'));
 
     const post = await callInPage(tab.id, 'extractPost');
     if (!post || !post.text) {
       const d = await callInPage(tab.id, 'diagnosePage').catch(() => null);
-      throw new Error(chrome.i18n.getMessage('errReadPostFailed') + JSON.stringify(d));
+      throw new Error(msg('errReadPostFailed', 'Unable to read post | diagnostic: ') + JSON.stringify(d));
     }
 
     const cfg = await readConfig(chrome);
@@ -72,7 +75,7 @@ async function handleGenerate(msg, sendResponse) {
 async function handleFill(msg, sendResponse) {
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (!tab) throw new Error(chrome.i18n.getMessage('errNoActiveTab'));
+    if (!tab) throw new Error(msg('errNoActiveTab', 'no active tab'));
 
     const result = await callInPage(tab.id, 'fillReply', [msg.draft]);
 
@@ -80,8 +83,8 @@ async function handleFill(msg, sendResponse) {
       sendResponse({ success: true });
     } else {
       // inject 纯函数返回固定英文 reason, 在此映射到 i18n 文案, 未知 reason 走通用兜底
-      const errs = { 'textbox not found': chrome.i18n.getMessage('errTextboxNotFound'), 'text already present': chrome.i18n.getMessage('errTextPresent') };
-      sendResponse({ success: false, error: errs[result?.reason] || chrome.i18n.getMessage('errFillFailed') });
+      const errs = { 'textbox not found': msg('errTextboxNotFound', 'Reply box not found'), 'text already present': msg('errTextPresent', 'Reply box already has text') };
+      sendResponse({ success: false, error: errs[result?.reason] || msg('errFillFailed', 'Fill failed') });
     }
   } catch (e) {
     sendResponse({ success: false, error: e.message });
