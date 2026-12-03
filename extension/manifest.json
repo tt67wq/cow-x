@@ -11,7 +11,9 @@
   ],
   "host_permissions": [
     "http://127.0.0.1/*",
-    "http://localhost/*"
+    "http://localhost/*",
+    "https://x.com/*",
+    "https://twitter.com/*"
   ],
   "action": {
     "default_title": "cow-x",
