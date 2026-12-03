@@ -73,5 +73,11 @@
   },
   "modelPlaceholder": {
     "message": "dewu/qwen4-max"
+  },
+  "errTextboxNotFound": {
+    "message": "找不到回复框"
+  },
+  "errTextPresent": {
+    "message": "回复框已有内容"
   }
 }

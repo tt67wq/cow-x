@@ -73,5 +73,11 @@
   },
   "modelPlaceholder": {
     "message": "dewu/qwen4-max"
+  },
+  "errTextboxNotFound": {
+    "message": "Reply box not found"
+  },
+  "errTextPresent": {
+    "message": "Reply box already has text"
   }
 }
