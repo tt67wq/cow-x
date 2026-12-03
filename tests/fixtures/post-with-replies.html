@@ -1,6 +1,28 @@
-<html><body>
-<div data-testid='cellInnerDiv'><article data-testid='tweet'><div data-testid='User-Name'>上文作者@ctx_a</div><div data-testid='tweetText'>上文内容</div></article></div>
-<div data-testid='cellInnerDiv'><article data-testid='tweet' tabindex='-1'><div data-testid='User-Name'>主帖作者@main_author</div><div data-testid='tweetText'>这是主帖正文，不应被回复顶掉。</div><a href='/main_author/status/123'><time>2h</time></a></article></div>
-<div data-testid='cellInnerDiv'><article data-testid='tweet'><div data-testid='User-Name'>回复者一@reply_a</div><div data-testid='tweetText'>第一条回复</div></article></div>
-<div data-testid='cellInnerDiv'><article data-testid='tweet'><div data-testid='User-Name'>回复者二@reply_b</div><div data-testid='tweetText'>第二条回复</div></article></div>
-</body></html>
+<!DOCTYPE html>
+<html>
+<body>
+<!-- 上文 1 -->
+<article data-testid="tweet">
+  <div data-testid="User-Name"><span>Alice</span><span>@alice42</span></div>
+  <div data-testid="tweetText">上文第一条，背景说明。</div>
+</article>
+
+<!-- 主帖：真实 X 详情页主帖 article 带 tabindex="-1" -->
+<article data-testid="tweet" tabindex="-1">
+  <div data-testid="User-Name"><span>Main</span><span>@main_author</span></div>
+  <div data-testid="tweetText">这是主帖正文，不应被回复顶掉。</div>
+</article>
+
+<!-- 回复 1：排在主帖之后 -->
+<article data-testid="tweet">
+  <div data-testid="User-Name"><span>Replier1</span><span>@replier1</span></div>
+  <div data-testid="tweetText">第一条回复，旧启发式会误抓这条。</div>
+</article>
+
+<!-- 回复 2 -->
+<article data-testid="tweet">
+  <div data-testid="User-Name"><span>Replier2</span><span>@replier2</span></div>
+  <div data-testid="tweetText">第二条回复。</div>
+</article>
+</body>
+</html>
