@@ -16,7 +16,7 @@ Draft 3 reply candidates for any X post with your own AI API (local Ollama or an
 
 IMPORTANT: cow-x requires an OpenAI-compatible API that YOU provide — either a local server (Ollama, LM Studio) or any https cloud API (OpenAI, DeepSeek, Moonshot, etc.). Without a configured API the extension cannot generate replies. See review notes for setup steps.
 
-cow-x reads the X post you are viewing and generates 3 reply candidates from different angles (empathy + question, riffing on the topic, self-deprecating共鸣). Click a card to copy its text; paste and send it yourself — the extension never posts for you.
+cow-x reads the X post you are viewing and generates 3 reply candidates from different angles (empathy + question, riffing on the topic, self-deprecating relatability). Click a card to copy its text; paste and send it yourself — the extension never posts for you.
 
 Features:
 - 3 distinct reply angles per generation, each with a one-line reason
@@ -27,7 +27,7 @@ Features:
 
 Setup: install → right-click icon → Options → fill Base URL (without /v1), model, API key → open any x.com post → click the icon → Generate.
 
-（把 self-deprecating共鸣 改成 self-deprecating relatability —— 上面那段粘贴前替换）
+（把 self-deprecating relatability 改成 self-deprecating relatability —— 上面那段粘贴前替换）
 
 ## 类别
 
