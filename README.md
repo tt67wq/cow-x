@@ -1,24 +1,23 @@
 # cow-x
 
-A fully local Chrome extension that helps you reply on X (Twitter). It reads the post you are viewing, asks a **local** OpenAI-compatible API for 3 reply candidates from different angles, and copies the one you pick to your clipboard. Non-Chinese candidates come with a Chinese translation. **You always hit Send yourself — the extension never posts.**
+A Chrome extension that helps you reply on X (Twitter). It reads the post you are viewing, asks an OpenAI-compatible API **you configure** (a local server like Ollama, or any https cloud API) for 3 reply candidates from different angles, and copies the one you pick to your clipboard. Non-Chinese candidates come with a Chinese translation. **You always hit Send yourself — the extension never posts.**
 
 ## Features
 
-- **100% local** — no backend, no account, no telemetry. The API base URL is restricted to `127.0.0.1` / `localhost`; remote endpoints are rejected by design.
+- **Your data, your endpoint** — no developer backend, no account, no telemetry. Post text goes only to the API address you configure: any `https` endpoint, or `http` on `127.0.0.1` / `localhost` (plain-http remote is rejected to protect your API key).
 - **3 candidates per click**, each with a one-line reason explaining its angle. Click a card to copy its text.
 - **Language follows the post**: Japanese post → Japanese replies, English post → English replies, etc. Works even when X shows a machine translation (the original `lang` attribute is passed to the model).
 - **Chinese translation** attached below any non-Chinese candidate, so you know what you are about to paste.
-- **Persona support**: describe who you are in the settings; every candidate is written in that voice. Reply strategy is prompt-driven — tune it in the persona field, no code changes needed.
+- **Multiple personas**: manage named personas in the settings (each with its own identity, tone and reply strategy) and switch between them in the panel dropdown. A built-in default persona works out of the box. Strategy is prompt-driven — edit text, no code changes needed.
 - **Browser compatibility**: side panel on stock Chrome (114+); toolbar popup fallback on Chromium forks that strip the sidePanel API. DOM extraction falls back to `article` / `role=textbox` selectors on browsers that strip `data-testid` attributes.
 
 ## Requirements
 
 - Chrome 114+ or a Chromium-based browser with extension support
 - Node.js 18+ (only for running the test suite; the extension itself has no build step)
-- A local OpenAI-compatible chat completions server, e.g.:
-  - [Ollama](https://ollama.com) (`http://127.0.0.1:11434`)
-  - [LM Studio](https://lmstudio.ai) (`http://127.0.0.1:1234`)
-  - Any local gateway/proxy exposing `/v1/chat/completions`
+- An OpenAI-compatible chat completions API — either:
+  - **Local**: [Ollama](https://ollama.com) (`http://127.0.0.1:11434`), [LM Studio](https://lmstudio.ai) (`http://127.0.0.1:1234`), or any local gateway exposing `/v1/chat/completions`
+  - **Cloud (https)**: OpenAI, Moonshot, DeepSeek, Aliyun DashScope compatible-mode, or any provider exposing `/v1/chat/completions`
 
 ## Install
 
@@ -38,17 +37,21 @@ Right-click the extension icon → **Options** (or open the extension details pa
 
 | Field | Description |
 |---|---|
-| Base URL | Your local server address, **without** `/v1` — the extension appends `/v1/chat/completions` itself. Only `127.0.0.1` and `localhost` are accepted. |
+| Base URL | API address **without** `/v1` — the extension appends `/v1/chat/completions` itself. Any `https` address works; `http` is accepted only on `127.0.0.1` / `localhost`. |
 | Model | Model name exactly as your server reports it (e.g. `qwen2.5:7b` for Ollama — check `ollama list`). |
-| API Key | Sent as `Bearer <key>`. If your local server does not check auth, any placeholder works. |
-| Persona | Free-form text describing your identity and reply strategy. Injected into the system prompt on every generation. Leave empty for a neutral voice. |
+| API Key | Sent as `Bearer <key>` to the configured address only. If your local server does not check auth, any placeholder works. |
+| Personas | One card per persona: name + free-form text (identity, tone, reply strategy). The selected persona is injected into the system prompt. With no personas configured, a built-in default strategy is used. |
 
 Examples:
 
 | Server | Base URL | Model |
 |---|---|---|
-| Ollama | `http://127.0.0.1:11434` | `qwen2.5:7b` (or whatever you pulled) |
-| LM Studio | `http://127.0.0.1:1234` | the model ID loaded in LM Studio |
+| Ollama (local) | `http://127.0.0.1:11434` | `qwen2.5:7b` (or whatever you pulled) |
+| LM Studio (local) | `http://127.0.0.1:1234` | the model ID loaded in LM Studio |
+| OpenAI | `https://api.openai.com` | `gpt-4o-mini` etc. |
+| DeepSeek | `https://api.deepseek.com` | `deepseek-chat` |
+| Moonshot | `https://api.moonshot.cn` | `moonshot-v1-8k` etc. |
+| DashScope | `https://dashscope.aliyuncs.com/compatible-mode` | `qwen-plus` etc. |
 
 Verify your server before saving:
 
@@ -56,9 +59,9 @@ Verify your server before saving:
 curl http://127.0.0.1:11434/v1/models
 ```
 
-### Persona example
+### Personas
 
-The persona field is where you control *how* replies sound. Example (Chinese, matching the default translation language):
+Each persona card carries a name and its full prompt text — identity, tone and strategy together. Add as many as you like (e.g. one per community you engage with) and switch in the panel dropdown. Example persona text (Chinese):
 
 ```text
 我是塔罗/玄学同好，说话温和，带点自嘲。
@@ -73,7 +76,7 @@ Any language works. Changes take effect on the next generation — no reload nee
 
 1. Open a post on `x.com` (the post detail page works best).
 2. Click the cow-x toolbar icon. A side panel opens on stock Chrome; a popup opens on other Chromium browsers.
-3. Optionally pick a reply style, then click **生成 3 条候选** (Generate 3 candidates).
+3. Pick a persona in the dropdown (or keep the first one), then click **Generate 3 candidates**.
 4. Three cards appear: reply text, Chinese translation (if the reply is not Chinese), and a one-line reason.
 5. **Click a card** — its text is copied to your clipboard (text only, without reason/translation).
 6. Paste into the X reply box and **send it yourself**.
@@ -89,7 +92,7 @@ Notes:
 |---|---|
 | Clicking the icon does nothing | Reload the extension; check for an Errors button on its card. On Chrome < 114 use the popup fallback build behavior automatically. |
 | `无法读取帖子` (cannot read post) | The error includes a diagnostic dump of the page structure. Refresh the X tab after reloading the extension; if it persists, file an issue with the dump. |
-| Generation fails with `本地 API <status>` | Your local server is down or the model name is wrong. Check `curl <base>/v1/models`. |
+| Generation fails with `本地 API <status>` | The API is unreachable, the key is wrong, or the model name is wrong. Check `curl <base>/v1/models` (local) or your provider dashboard (cloud). |
 | Replies come back in the wrong language | Make sure the post page is fully loaded; the extension reads the post's `lang` attribute to detect the original language. |
 | Old config overrides new defaults | Saved values win over defaults. Update the three fields in Options and save. |
 
@@ -97,14 +100,14 @@ Notes:
 
 Full policy: [PRIVACY.md](PRIVACY.md).
 
-- Post text is sent **only** to the local address you configure. There is no other network destination.
+- Post text and persona are sent **only** to the API address you configure. The developer operates no servers; if you configure a cloud API, that provider privacy policy applies.
 - No analytics, no remote logging, no account system.
 - Clipboard write happens only when you click a candidate card.
 
 ## Development
 
 ```bash
-npm test    # node --test tests/ — 59 tests, no external dependencies
+npm test    # node --test tests/ — 103 tests, no external dependencies
 ```
 
 Layout:
@@ -114,11 +117,11 @@ extension/
   background.js        # service worker: message routing, script injection
   inject/read-post.js  # classic-script page extractor (with no-testid fallback)
   inject/fill-reply.js # reply-box helpers
-  lib/generate.js      # local API client + candidate JSON parsing
-  lib/config.js        # defaults, validation (loopback-only), save payload
+  lib/generate.js      # API client + robust candidate JSON parsing
+  lib/config.js        # defaults, URL validation (https anywhere / http loopback), save payload
   lib/storage.js       # chrome.storage.local wrapper
   panel.html/js        # candidate cards UI
-  options.html/js      # settings form
+  options.html/js      # settings: API config + persona cards editor
 tests/                 # node:test suites + DOM stub + HTML fixtures
 ```
 
