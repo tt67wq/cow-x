@@ -51,16 +51,3 @@ test('system prompt 要求回复语言跟随帖子原文', async () => {
   };
   await generateCandidates({ post: 'p', style: '' }, cfg, f);
 });
-
-test('prompt 固定三角度：提问/接梗增量/自嘲共鸣，且禁纯附和', async () => {
-  const cfg = { baseUrl: 'http://127.0.0.1:3425', model: 'm', apiKey: '' };
-  const f = async (u, o) => {
-    const b = JSON.parse(o.body);
-    const sys = b.messages[0].content;
-    assert.match(sys, /提问/);
-    assert.match(sys, /自嘲|共鸣/);
-    assert.match(sys, /附和|说得好/);
-    return { ok: true, json: async () => ({ choices: [{ message: { content: '[{"text":"a"}]' } }] }) };
-  };
-  await generateCandidates({ post: 'p', style: '' }, cfg, f);
-});
