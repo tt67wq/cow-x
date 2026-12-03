@@ -9,3 +9,5 @@
 - 备注: validateBaseUrl 实现本身正确（hostname 严格等值，localhost.evil.com / 127.0.0.1.evil.com 均被拒），问题只在没人调用它。
 
 - status: fixing → T-7（cow-x-pi2，修后 pi3 复评）
+
+- status: closed（T-7 40726c6 修复，options-validate 测试在 main 绿；待 pi3 复评）
