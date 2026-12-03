@@ -56,7 +56,9 @@ function extractFromArticles(rootEl) {
   const text = textOf(main);
   if (!text) return null;
   const idx = arts.indexOf(main);
-  return { text, author: authorOf(main), context: arts.slice(0, idx).map(textOf).filter(Boolean) };
+  const langEl = main.querySelector('[lang]');
+  const lang = langEl ? langEl.getAttribute('lang') : '';
+  return { text, author: authorOf(main), context: arts.slice(0, idx).map(textOf).filter(Boolean), lang };
 }
 
 // 诊断：读不到帖子时回报页面真实结构（testid 分布 + article 数）
