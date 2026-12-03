@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>cow-x</title>
@@ -54,15 +54,15 @@
 </head>
 <body>
 
-  <label for="style-select">回复风格</label>
+  <label for="style-select" data-i18n="styleLabel">Reply Style</label>
   <select id="style-select">
-    <option value="">默认</option>
+    <option value="">Default</option>
   </select>
 
-  <button id="generate-btn">生成 3 条候选</button>
+  <button id="generate-btn" data-i18n="generateBtn">Generate 3 candidates</button>
 
   <div id="candidates"></div>
-  <div id="copied-tip" class="hidden">已复制，去回复框粘贴即可</div>
+  <div id="copied-tip" class="hidden" data-i18n="copiedTip">Copied! Paste it in the reply box.</div>
 
   <div id="error"></div>
 

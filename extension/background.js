@@ -27,7 +27,7 @@ if (chrome.sidePanel) {
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (!validateMsg(msg)) {
-    sendResponse({ success: false, error: 'invalid message' });
+    sendResponse({ success: false, error: chrome.i18n.getMessage('errInvalidMessage') });
     return false;
   }
 
@@ -41,19 +41,19 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     return true;
   }
 
-  sendResponse({ success: false, error: 'unknown message type' });
+  sendResponse({ success: false, error: chrome.i18n.getMessage('errUnknownMsgType') });
   return false;
 });
 
 async function handleGenerate(msg, sendResponse) {
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (!tab) throw new Error('no active tab');
+    if (!tab) throw new Error(chrome.i18n.getMessage('errNoActiveTab'));
 
     const post = await callInPage(tab.id, 'extractPost');
     if (!post || !post.text) {
       const d = await callInPage(tab.id, 'diagnosePage').catch(() => null);
-      throw new Error('无法读取帖子 | 诊断: ' + JSON.stringify(d));
+      throw new Error(chrome.i18n.getMessage('errReadPostFailed') + JSON.stringify(d));
     }
 
     const cfg = await readConfig(chrome);
@@ -72,14 +72,14 @@ async function handleGenerate(msg, sendResponse) {
 async function handleFill(msg, sendResponse) {
   try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (!tab) throw new Error('no active tab');
+    if (!tab) throw new Error(chrome.i18n.getMessage('errNoActiveTab'));
 
     const result = await callInPage(tab.id, 'fillReply', [msg.draft]);
 
     if (result?.success) {
       sendResponse({ success: true });
     } else {
-      sendResponse({ success: false, error: result?.reason || '填入失败' });
+      sendResponse({ success: false, error: result?.reason || chrome.i18n.getMessage('errFillFailed') });
     }
   } catch (e) {
     sendResponse({ success: false, error: e.message });

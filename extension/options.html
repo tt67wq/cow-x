@@ -1,14 +1,14 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>cow-x 设置</title>
+<title data-i18n="optionsTitle">cow-x Settings</title>
 <form>
-  <label>Base URL<br><input name="baseUrl" placeholder="http://127.0.0.1:3425" size="40"></label>
+  <label><span data-i18n="baseUrlLabel">Base URL</span><br><input name="baseUrl" data-i18n-placeholder="baseUrlPlaceholder" placeholder="http://127.0.0.1:3425" size="40"></label>
   <br><br>
-  <label>Model<br><input name="model" placeholder="dewu/qwen4-max"></label>
+  <label><span data-i18n="modelLabel">Model</span><br><input name="model" data-i18n-placeholder="modelPlaceholder" placeholder="dewu/qwen4-max"></label>
   <br><br>
-  <label>API Key<br><input name="apiKey" type="password" size="40"></label>
-  <label>我的人设（生成回复时贴合此身份）<br><textarea name="persona" rows="4" cols="50" placeholder="例：30岁程序员，爱吐槽但心软，说话带点自嘲，偶尔用梗"></textarea></label>
+  <label><span data-i18n="apiKeyLabel">API Key</span><br><input name="apiKey" type="password" size="40"></label>
+  <label><span data-i18n="personaLabel">My Persona (generate replies matching this identity)</span><br><textarea name="persona" rows="4" cols="50" data-i18n-placeholder="personaPlaceholder" placeholder="e.g. A 30-year-old programmer who loves to complain but is kind-hearted, with a touch of self-deprecation"></textarea></label>
   <br><br>
-  <button type="submit">保存</button>
+  <button type="submit" data-i18n="saveBtn">Save</button>
 </form>
 <script src="options.js" type="module"></script>
