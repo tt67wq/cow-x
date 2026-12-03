@@ -76,5 +76,11 @@
   },
   "styleLabel": {
     "message": "Reply Style"
+  },
+  "errTextPresent": {
+    "message": "Reply box already has text"
+  },
+  "errTextboxNotFound": {
+    "message": "Reply box not found"
   }
 }

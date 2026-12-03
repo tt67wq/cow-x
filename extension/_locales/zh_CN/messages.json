@@ -76,5 +76,11 @@
   },
   "styleLabel": {
     "message": "回复风格"
+  },
+  "errTextPresent": {
+    "message": "回复框已有内容"
+  },
+  "errTextboxNotFound": {
+    "message": "找不到回复框"
   }
 }

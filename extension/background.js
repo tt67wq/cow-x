@@ -79,7 +79,9 @@ async function handleFill(msg, sendResponse) {
     if (result?.success) {
       sendResponse({ success: true });
     } else {
-      sendResponse({ success: false, error: result?.reason || chrome.i18n.getMessage('errFillFailed') });
+      // inject 纯函数返回固定英文 reason, 在此映射到 i18n 文案, 未知 reason 走通用兜底
+      const errs = { 'textbox not found': chrome.i18n.getMessage('errTextboxNotFound'), 'text already present': chrome.i18n.getMessage('errTextPresent') };
+      sendResponse({ success: false, error: errs[result?.reason] || chrome.i18n.getMessage('errFillFailed') });
     }
   } catch (e) {
     sendResponse({ success: false, error: e.message });
