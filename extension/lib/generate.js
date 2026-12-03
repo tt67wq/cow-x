@@ -36,13 +36,59 @@ const CANDIDATE_SYS = (style) => [
 ].join('\n');
 
 export function parseCandidates(raw) {
-  const m = String(raw).match(/\[[\s\S]*\]/);
-  if (!m) throw new Error('候选解析失败：响应无 JSON 数组');
-  let arr;
-  try { arr = JSON.parse(m[0]); } catch { throw new Error('候选解析失败：JSON 损坏'); }
-  if (!Array.isArray(arr) || !arr.length || arr.some(c => !c || typeof c.text !== 'string' || !c.text.trim()))
-    throw new Error('候选解析失败：缺少 text 字段');
-  return arr.slice(0, 3).map(c => ({ text: c.text.trim(), reason: String(c.reason || ''), zh: String(c.zh || '') }));
+  const str = String(raw);
+  // 依次尝试：原文数组 → 修复后数组 → 对象包裹 → 截断抢救
+  const attempts = [];
+  const arrMatch = str.match(/\[[\s\S]*\]/);
+  if (arrMatch) attempts.push(arrMatch[0], repairJson(arrMatch[0]));
+  const objMatch = str.match(/\{[\s\S]*\}/);
+  if (objMatch) attempts.push(objMatch[0], repairJson(objMatch[0]));
+  for (const text of attempts) {
+    try {
+      const v = JSON.parse(text);
+      const arr = Array.isArray(v) ? v : (Array.isArray(v.candidates) ? v.candidates : null);
+      if (arr && arr.length) return normalizeCandidates(arr);
+    } catch { /* next attempt */ }
+  }
+  // 截断抢救：逐个抠出完整的 {...} 对象
+  const objs = [];
+  const re = /\{[^{}]*\}/g;
+  let m;
+  while ((m = re.exec(str)) !== null) {
+    try {
+      const o = JSON.parse(repairJson(m[0]));
+      if (o && typeof o.text === 'string' && o.text.trim()) objs.push(o);
+    } catch { /* skip broken fragment */ }
+  }
+  if (objs.length) return normalizeCandidates(objs);
+  throw new Error('候选解析失败：响应不是有效 JSON');
+}
+
+// 常见 LLM JSON 损伤修复：字符串内裸换行/制表符、尾逗号
+function repairJson(text) {
+  let out = '';
+  let inStr = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inStr) {
+      if (ch === '\\') { out += ch + (text[i + 1] || ''); i++; continue; }
+      if (ch === '"') { inStr = false; out += ch; continue; }
+      if (ch === '\n') { out += '\\n'; continue; }
+      if (ch === '\r') { continue; }
+      if (ch === '\t') { out += '\\t'; continue; }
+      out += ch;
+    } else {
+      if (ch === '"') inStr = true;
+      out += ch;
+    }
+  }
+  return out.replace(/,\s*([}\]])/g, '$1');
+}
+
+function normalizeCandidates(arr) {
+  const ok = arr.filter(c => c && typeof c.text === 'string' && c.text.trim());
+  if (!ok.length) throw new Error('候选解析失败：缺少 text 字段');
+  return ok.slice(0, 3).map(c => ({ text: c.text.trim(), reason: String(c.reason || ''), zh: String(c.zh || '') }));
 }
 
 export async function generateCandidates({ post, style, persona }, cfg, fetchImpl) {
@@ -50,19 +96,25 @@ export async function generateCandidates({ post, style, persona }, cfg, fetchImp
   const url = cfg.baseUrl.replace(/\/+$/, '') + '/v1/chat/completions';
   const headers = { 'Content-Type': 'application/json' };
   if (cfg.apiKey) headers.Authorization = 'Bearer ' + cfg.apiKey;
-  const res = await f(url, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify({
-      model: cfg.model,
-      messages: [
-        { role: 'system', content: CANDIDATE_SYS(style) + (persona ? '\n\n回复者的人设（贴合此身份说话）：' + persona : '') },
-        { role: 'user', content: post },
-      ],
-    }),
-  });
-  if (!res.ok) throw new Error('本地 API ' + res.status);
-  const data = await res.json();
-  if (!data.choices || !data.choices[0]) throw new Error('响应缺少 choices: ' + JSON.stringify(data).slice(0, 200));
-  return parseCandidates(data.choices[0].message.content);
+  const body = {
+    model: cfg.model,
+    response_format: { type: 'json_object' },
+    messages: [
+      { role: 'system', content: CANDIDATE_SYS(style) + (persona ? '\n\n回复者的人设（贴合此身份说话）：' + persona : '') },
+      { role: 'user', content: post },
+    ],
+  };
+  const once = async () => {
+    const res = await f(url, { method: 'POST', headers, body: JSON.stringify(body) });
+    if (!res.ok) throw new Error('本地 API ' + res.status);
+    const data = await res.json();
+    if (!data.choices || !data.choices[0]) throw new Error('响应缺少 choices: ' + JSON.stringify(data).slice(0, 200));
+    return parseCandidates(data.choices[0].message.content);
+  };
+  try {
+    return await once();
+  } catch (e) {
+    if (!/候选解析失败/.test(e.message)) throw e;
+    return await once(); // 格式损坏重试一次
+  }
 }
