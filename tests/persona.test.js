@@ -39,3 +39,15 @@ test('无人设不影响原 prompt', async () => {
   };
   await generateCandidates({ post: 'p', style: '' }, cfg, f);
 });
+
+
+test('system prompt 要求回复语言跟随帖子原文', async () => {
+  const cfg = { baseUrl: 'http://127.0.0.1:3425', model: 'm', apiKey: '' };
+  const f = async (u, o) => {
+    const b = JSON.parse(o.body);
+    assert.match(b.messages[0].content, /语言/);
+    assert.match(b.messages[0].content, /日语|原文语言|相同语言/);
+    return { ok: true, json: async () => ({ choices: [{ message: { content: '[{"text":"a"}]' } }] }) };
+  };
+  await generateCandidates({ post: 'p', style: '' }, cfg, f);
+});
