@@ -7,7 +7,7 @@ const pngSize = (p) => { const b = readFileSync(p); assert.equal(b.slice(1,4).to
 
 test('icons 16/48/128 PNG 尺寸正确', () => {
   for (const n of [16,48,128]) {
-    const [w,h] = pngSize(new URL(`../../extension/icons/icon${n}.png`, import.meta.url));
+    const [w,h] = pngSize(new URL(`../extension/icons/icon${n}.png`, import.meta.url));
     assert.equal(w, n); assert.equal(h, n);
   }
 });
