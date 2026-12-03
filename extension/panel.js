@@ -1,9 +1,10 @@
 // cow-x panel：3 候选卡片，点选即复制（非中文附译文）
 import { makeGenerateMsg } from './lib/messages.js';
 import { readConfig } from './lib/storage.js';
+import { DEFAULT_PERSONA } from './lib/personas-text.js';
 
 const $ = (id) => document.getElementById(id);
-const styleSelect = $('style-select');
+const personaSelect = $('persona-select');
 const generateBtn = $('generate-btn');
 const cardsDiv = $('candidates');
 const copiedTip = $('copied-tip');
@@ -23,14 +24,15 @@ function initI18n() {
   });
 }
 
+let personas = [];
+
 async function init() {
   initI18n();
   try {
     const cfg = await readConfig(chrome);
-    const styles = Array.isArray(cfg.styles) ? cfg.styles.filter(s => s && s.name && s.prompt) : [];
-    styleSelect.innerHTML = '<option value="">' + esc(msg('styleDefault', 'Default')) + '</option>'
-      + styles.map(s => '<option value="' + esc(s.prompt) + '">' + esc(s.name) + '</option>').join('');
-    if (!styles.length) styleSelect.closest('label')?.remove(), styleSelect.previousElementSibling?.remove?.();
+    personas = Array.isArray(cfg.personas) ? cfg.personas : [];
+    personaSelect.innerHTML = '<option value="">' + esc(msg('personaDefault', 'Default')) + '</option>'
+      + personas.map(p => '<option value="' + esc(p.name) + '">' + esc(p.name) + '</option>').join('');
   } catch { /* storage unavailable */ }
 }
 
@@ -79,7 +81,7 @@ generateBtn.addEventListener('click', async () => {
   cardsDiv.innerHTML = '';
   copiedTip.classList.add('hidden');
   try {
-    const response = await chrome.runtime.sendMessage(makeGenerateMsg({ style: styleSelect.value }));
+    const response = await chrome.runtime.sendMessage(makeGenerateMsg({ persona: (personas.find(p => p.name === personaSelect.value) || {}).text || DEFAULT_PERSONA }));
     if (response.success && Array.isArray(response.candidates)) {
       renderCandidates(response.candidates);
     } else {

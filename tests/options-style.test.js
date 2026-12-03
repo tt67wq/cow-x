@@ -13,7 +13,7 @@ test('options 有样式与卡片结构，label 不嵌套错位', () => {
   assert.ok(!/<label[^>]*>(?:(?!<\/label>)[\s\S])*<label/.test(html), 'label 嵌套');
 });
 test('表单字段名不变（不破坏 options.js 接线）', () => {
-  for (const n of ['baseUrl','model','apiKey','persona','styles']) {
+  for (const n of ['baseUrl','model','apiKey','personas']) {
     assert.ok(html.includes(`name="${n}"`), n);
   }
   assert.ok(html.includes('data-i18n="saveBtn"'));

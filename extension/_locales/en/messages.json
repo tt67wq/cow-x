@@ -74,34 +74,25 @@
   "optionsTitle": {
     "message": "cow-x Settings"
   },
-  "personaHint": {
-    "message": "Who you are. Applied to every generation."
+  "personaDefault": {
+    "message": "Default"
   },
-  "personaLabel": {
-    "message": "My Persona (generate replies matching this identity)"
+  "personaSelectLabel": {
+    "message": "Persona"
   },
-  "personaPlaceholder": {
-    "message": "e.g. A 30-year-old programmer who loves to complain but is kind-hearted, with a touch of self-deprecation"
+  "personasHint": {
+    "message": "Each persona carries its own style and strategy. Pick one in the panel dropdown."
+  },
+  "personasLabel": {
+    "message": "My Personas (=== name starts a new persona)"
+  },
+  "personasPlaceholder": {
+    "message": "=== Tarot fan\nGentle, self-deprecating...\n\n=== Snarky dev\nSharp tech jokes..."
   },
   "saveBtn": {
     "message": "Save"
   },
   "saved": {
     "message": "Saved"
-  },
-  "styleDefault": {
-    "message": "Default"
-  },
-  "styleLabel": {
-    "message": "Reply Style"
-  },
-  "stylesHint": {
-    "message": "How to speak this time. Pick one in the panel dropdown; persona still applies."
-  },
-  "stylesLabel": {
-    "message": "Reply Styles (one per line: name | prompt)"
-  },
-  "stylesPlaceholder": {
-    "message": "Snarky | Sharp, witty roasts\nWarm | Empathetic and gentle"
   }
 }

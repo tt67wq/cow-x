@@ -1,6 +1,6 @@
 // cow-x options — T-10: 统一 storage 区域
 import { normalizeConfig, buildSavePayload } from './lib/config.js';
-import { parseStyles, serializeStyles } from './lib/styles-text.js';
+import { parsePersonas, serializePersonas } from './lib/personas-text.js';
 import { readConfig, writeConfig } from './lib/storage.js';
 
 const $ = s => document.querySelector(s);
@@ -25,8 +25,7 @@ async function load() {
   $('[name=baseUrl]').value = c.baseUrl;
   $('[name=model]').value = c.model;
   $('[name=apiKey]').value = c.apiKey;
-  $('[name=persona]').value = c.persona;
-  $('[name=styles]').value = serializeStyles(c.styles);
+  $('[name=personas]').value = serializePersonas(c.personas);
 }
 
 $('form').addEventListener('submit', async e => {
@@ -36,8 +35,7 @@ $('form').addEventListener('submit', async e => {
     baseUrl: fd.get('baseUrl'),
     model: fd.get('model'),
     apiKey: fd.get('apiKey'),
-    persona: fd.get('persona') || '',
-    styles: parseStyles($('[name=styles]').value),
+    personas: parsePersonas(fd.get('personas')),
   });
   if (!result.ok) { alert(msg('errInvalidBaseUrl', 'Only local addresses (127.0.0.1 or localhost) are allowed')); return; }
   await writeConfig(chrome, result.payload);

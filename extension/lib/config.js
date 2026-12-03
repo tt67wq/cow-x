@@ -12,10 +12,9 @@ export function normalizeConfig(raw = {}) {
     baseUrl: (raw.baseUrl || DEFAULTS.baseUrl).replace(/\/+$/, ''),
     model: raw.model || DEFAULTS.model,
     apiKey: raw.apiKey || 'magpie',
-    styles: Array.isArray(raw.styles) ? raw.styles.map(x =>
-      typeof x === 'string' ? { name: x, prompt: x } : (x && x.name && x.prompt ? { name: String(x.name), prompt: String(x.prompt) } : null)
-    ).filter(Boolean) : [],
-    persona: typeof raw.persona === 'string' ? raw.persona : '',
+    personas: Array.isArray(raw.personas)
+      ? raw.personas.filter(p => p && p.name && p.text).map(p => ({ name: String(p.name), text: String(p.text) }))
+      : (typeof raw.persona === 'string' && raw.persona.trim() ? [{ name: '默认', text: raw.persona }] : []),
   };
 }
 
@@ -37,5 +36,5 @@ export function buildSavePayload(raw) {
     return { ok: false, error: '只允许本机地址 (127.0.0.1 或 localhost)' };
   }
   const cfg = normalizeConfig(raw);
-  return { ok: true, payload: { baseUrl: cfg.baseUrl, model: cfg.model, apiKey: cfg.apiKey, persona: cfg.persona, styles: cfg.styles } };
+  return { ok: true, payload: { baseUrl: cfg.baseUrl, model: cfg.model, apiKey: cfg.apiKey, personas: cfg.personas } };
 }

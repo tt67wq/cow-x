@@ -23,7 +23,7 @@ function fakeChrome(initial = {}) {
 
 test('读写同一区域同一键集', async () => {
   assert.equal(STORAGE_AREA, 'local');
-  assert.deepEqual(CONFIG_KEYS, ['baseUrl', 'model', 'apiKey', 'styles', 'persona']);
+  assert.deepEqual(CONFIG_KEYS, ['baseUrl', 'model', 'apiKey', 'personas', 'persona']);
   const chrome = fakeChrome();
   await writeConfig(chrome, { baseUrl: 'http://127.0.0.1:1234', model: 'm', apiKey: 'k' });
   const c = await readConfig(chrome);
@@ -39,23 +39,22 @@ test('空 storage 读回默认值', async () => {
   assert.equal(c.baseUrl, 'http://127.0.0.1:3425');
   assert.equal(c.model, 'dewu/qwen4-max');
   assert.equal(c.apiKey, 'magpie');
-  assert.deepEqual(c.styles, []);
+  assert.deepEqual(c.personas, []);
 });
 
-test('writeConfig roundtrip 含 styles', async () => {
+test('writeConfig roundtrip 含 personas', async () => {
   const chrome = fakeChrome();
   await writeConfig(chrome, {
     baseUrl: 'http://localhost:8080',
     model: 'qwen',
     apiKey: 'sk-xxx',
-    styles: ['友好', '尖锐'],
+    personas: [{ name: '友好', text: '共情温和' }, { name: '尖锐', text: '犀利吐槽' }],
   });
   const c = await readConfig(chrome);
   assert.equal(c.baseUrl, 'http://localhost:8080');
   assert.equal(c.model, 'qwen');
   assert.equal(c.apiKey, 'sk-xxx');
-  // styles 已升级为 {name,prompt} 对象；旧 string[] 读时自动迁移
-  assert.deepEqual(c.styles, [{ name: '友好', prompt: '友好' }, { name: '尖锐', prompt: '尖锐' }]);
+    assert.deepEqual(c.personas, [{ name: '友好', text: '共情温和' }, { name: '尖锐', text: '犀利吐槽' }]);
 });
 
 test('baseUrl 尾斜杠被 normalizeConfig 去掉', async () => {
@@ -65,10 +64,10 @@ test('baseUrl 尾斜杠被 normalizeConfig 去掉', async () => {
   assert.equal(c.baseUrl, 'http://127.0.0.1:11434');
 });
 
-test('styles 非数组时容错为 []', async () => {
-  const chrome = fakeChrome({ styles: 'bad' });
+test('personas 非数组时容错为 []', async () => {
+  const chrome = fakeChrome({ personas: 'bad' });
   const c = await readConfig(chrome);
-  assert.deepEqual(c.styles, []);
+  assert.deepEqual(c.personas, []);
 });
 
 test('部分键缺失时补默认值', async () => {

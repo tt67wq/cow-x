@@ -5,19 +5,19 @@ import { normalizeConfig, buildSavePayload } from '../extension/lib/config.js';
 import { CONFIG_KEYS } from '../extension/lib/storage.js';
 import { generateCandidates } from '../extension/lib/generate.js';
 
-test('normalizeConfig 带 persona 默认空串', () => {
-  assert.equal(normalizeConfig({}).persona, '');
-  assert.equal(normalizeConfig({ persona: '我是程序员' }).persona, '我是程序员');
+test('normalizeConfig：旧 persona 迁移为默认人设', () => {
+  assert.deepEqual(normalizeConfig({}).personas, []);
+  assert.deepEqual(normalizeConfig({ persona: '我是程序员' }).personas, [{ name: '默认', text: '我是程序员' }]);
 });
 
 test('CONFIG_KEYS 含 persona（否则读不到）', () => {
   assert.ok(CONFIG_KEYS.includes('persona'));
 });
 
-test('buildSavePayload 保留 persona', () => {
+test('buildSavePayload：旧 persona 入参迁移进 personas', () => {
   const r = buildSavePayload({ baseUrl: 'http://127.0.0.1:3425', persona: '爱吐槽的打工人' });
   assert.ok(r.ok);
-  assert.equal(r.payload.persona, '爱吐槽的打工人');
+  assert.deepEqual(r.payload.personas, [{ name: '默认', text: '爱吐槽的打工人' }]);
 });
 
 test('generateCandidates 把人设拼进 system prompt', async () => {

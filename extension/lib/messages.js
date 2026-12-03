@@ -5,8 +5,8 @@
  * @param {{ style: string, idea: string }} p
  * @returns {{ type: 'generate', style: string, idea: string }}
  */
-export function makeGenerateMsg({ style, idea }) {
-  return { type: 'generate', style, idea: idea || '' };
+export function makeGenerateMsg({ style, idea, persona }) {
+  return { type: 'generate', style: style || '', idea: idea || '', persona: persona || '' };
 }
 
 /**
@@ -26,7 +26,7 @@ export function makeFillMsg({ draft }) {
 export function validateMsg(msg) {
   if (!msg || typeof msg !== 'object') return false;
   if (msg.type === 'generate') {
-    return typeof msg.style === 'string' && typeof msg.idea === 'string';
+    return typeof msg.style === 'string' && typeof msg.idea === 'string' && (msg.persona === undefined || typeof msg.persona === 'string');
   }
   if (msg.type === 'fill') {
     return typeof msg.draft === 'string';

@@ -2,7 +2,7 @@
 import { normalizeConfig } from './config.js';
 
 export const STORAGE_AREA = 'local';
-export const CONFIG_KEYS = ['baseUrl', 'model', 'apiKey', 'styles', 'persona'];
+export const CONFIG_KEYS = ['baseUrl', 'model', 'apiKey', 'personas', 'persona']; // persona 旧键保留读取用于迁移
 
 /**
  * 读配置（平铺键，normalizeConfig 兜底）

@@ -62,7 +62,7 @@ async function handleGenerate(msg, sendResponse) {
     const cfg = await readConfig(chrome);
 
     const candidates = await generateCandidates(
-      { post: post.lang && post.lang !== 'zh' ? post.text + '\n\n[帖子原文语言标记: ' + post.lang + ']' : post.text, style: msg.style, persona: cfg.persona },
+      { post: post.lang && post.lang !== 'zh' ? post.text + '\n\n[帖子原文语言标记: ' + post.lang + ']' : post.text, style: msg.style, persona: msg.persona },
       cfg,
     );
 

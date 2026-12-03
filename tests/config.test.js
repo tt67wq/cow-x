@@ -6,13 +6,13 @@ import { normalizeConfig, validateBaseUrl } from '../extension/lib/config.js';
 test('默认值与去尾斜杠', () => {
   const c = normalizeConfig({ baseUrl: 'http://127.0.0.1:11434/' });
   assert.equal(c.baseUrl, 'http://127.0.0.1:11434');
-  assert.ok(Array.isArray(c.styles));
+  assert.ok(Array.isArray(c.personas));
 });
 test('只放行本机地址', () => {
   assert.equal(validateBaseUrl('http://127.0.0.1:11434'), true);
   assert.equal(validateBaseUrl('http://localhost:1234'), true);
   assert.equal(validateBaseUrl('https://evil.example.com'), false);
 });
-test('styles 容错', () => {
-  assert.deepEqual(normalizeConfig({ styles: 'bad' }).styles, []);
+test('personas 容错', () => {
+  assert.deepEqual(normalizeConfig({ personas: 'bad' }).personas, []);
 });
