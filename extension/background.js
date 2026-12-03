@@ -51,7 +51,10 @@ async function handleGenerate(msg, sendResponse) {
     if (!tab) throw new Error('no active tab');
 
     const post = await callInPage(tab.id, 'extractPost');
-    if (!post || !post.text) throw new Error('无法读取帖子');
+    if (!post || !post.text) {
+      const d = await callInPage(tab.id, 'diagnosePage').catch(() => null);
+      throw new Error('无法读取帖子 | 诊断: ' + JSON.stringify(d));
+    }
 
     const cfg = await readConfig(chrome);
 

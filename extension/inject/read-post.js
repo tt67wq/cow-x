@@ -42,4 +42,21 @@ function extractPost(rootEl) {
 }
 
 // files 注入入口：注册到页面全局，供 executeScript func 二次调用（幂等）
-globalThis.cowX = Object.assign(globalThis.cowX || {}, { extractPost });
+// 诊断：读不到帖子时回报页面真实结构（testid 分布 + article 数）
+function diagnosePage(rootEl) {
+  const root = rootEl || document;
+  const ids = {};
+  root.querySelectorAll('[data-testid]').forEach(e => {
+    const k = e.getAttribute('data-testid');
+    ids[k] = (ids[k] || 0) + 1;
+  });
+  const top = Object.entries(ids).sort((a, b) => b[1] - a[1]).slice(0, 25);
+  return {
+    url: location.href,
+    articles: root.querySelectorAll('article').length,
+    testids: top.map(([k, n]) => k + ':' + n).join(', '),
+    bodyLen: (root.body ? root.body.innerText : '').length,
+  };
+}
+
+globalThis.cowX = Object.assign(globalThis.cowX || {}, { extractPost, diagnosePage });
