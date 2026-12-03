@@ -36,9 +36,9 @@ test('读写同一区域同一键集', async () => {
 test('空 storage 读回默认值', async () => {
   const chrome = fakeChrome();
   const c = await readConfig(chrome);
-  assert.equal(c.baseUrl, 'http://127.0.0.1:11434');
-  assert.equal(c.model, 'llama3');
-  assert.equal(c.apiKey, '');
+  assert.equal(c.baseUrl, 'http://127.0.0.1:3425');
+  assert.equal(c.model, 'dewu/qwen4-max');
+  assert.equal(c.apiKey, 'magpie');
   assert.deepEqual(c.styles, []);
 });
 
@@ -74,6 +74,6 @@ test('部分键缺失时补默认值', async () => {
   const chrome = fakeChrome({ baseUrl: 'http://localhost:1234' });
   const c = await readConfig(chrome);
   assert.equal(c.baseUrl, 'http://localhost:1234');
-  assert.equal(c.model, 'llama3'); // 默认
-  assert.equal(c.apiKey, '');       // 默认
+  assert.equal(c.model, 'dewu/qwen4-max'); // 默认
+  assert.equal(c.apiKey, 'magpie');       // 默认
 });
