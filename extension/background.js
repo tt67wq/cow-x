@@ -1,51 +1,21 @@
-// cow-x background service worker — T-5 总装
+// cow-x background service worker — T-5 总装 / T-9 去 issue-5
 import { generate } from './lib/generate.js';
 import { normalizeConfig } from './lib/config.js';
 import { validateMsg } from './lib/messages.js';
 
-// --- 注入函数（经 executeScript 序列化到页面上下文中执行）---
+// --- 页面注入：先 files 注册 inject/ 模块全局入口，再 func 调用（MV3 files 注入无返回值）---
 
-/** 在页面中抓取帖子数据，返回 {text, author, context} 或 null */
-function injectReadPost() {
-  const rootEl = document;
-
-  function extractPost(rootEl) {
-    if (!rootEl || typeof rootEl.querySelector !== 'function') return null;
-    const allTweets = rootEl.querySelectorAll('[data-testid="tweet"]');
-    if (!allTweets.length) {
-      const textEl = rootEl.querySelector('[data-testid="tweetText"]');
-      if (!textEl) return null;
-      const authorEl = rootEl.querySelector('[data-testid="User-Name"]');
-      return {
-        text: textEl.textContent.trim(),
-        author: authorEl ? authorEl.textContent.trim() : '',
-        context: [],
-      };
-    }
-    const mainTweet = allTweets[allTweets.length - 1];
-    const textEl = mainTweet.querySelector('[data-testid="tweetText"]');
-    const text = textEl ? textEl.textContent.trim() : '';
-    const authorEl = mainTweet.querySelector('[data-testid="User-Name"]');
-    const author = authorEl ? authorEl.textContent.trim() : '';
-    const context = [];
-    for (let i = 0; i < allTweets.length - 1; i++) {
-      const te = allTweets[i].querySelector('[data-testid="tweetText"]');
-      if (te) context.push(te.textContent.trim());
-    }
-    return { text, author, context };
-  }
-
-  return extractPost(rootEl);
-}
-
-/** 在页面中填入回复草稿 */
-function injectFillReply(draft) {
-  const box = document.querySelector('div[role=textbox][data-testid^=tweetTextarea]');
-  if (!box) return { success: false, reason: 'textbox not found' };
-  if (box.textContent) return { success: false, reason: 'text already present' };
-  box.focus();
-  document.execCommand('insertText', false, draft);
-  return { success: true };
+async function callInPage(tabId, name, args = []) {
+  await chrome.scripting.executeScript({
+    target: { tabId },
+    files: ['inject/read-post.js', 'inject/fill-reply.js'],
+  });
+  const [result] = await chrome.scripting.executeScript({
+    target: { tabId },
+    func: (n, a) => globalThis.cowX[n](a ?? document),
+    args: [name, args[0]],
+  });
+  return result?.result;
 }
 
 // --- 消息路由 ---
@@ -75,11 +45,7 @@ async function handleGenerate(msg, sendResponse) {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!tab) throw new Error('no active tab');
 
-    const [postResult] = await chrome.scripting.executeScript({
-      target: { tabId: tab.id },
-      func: injectReadPost,
-    });
-    const post = postResult?.result;
+    const post = await callInPage(tab.id, 'extractPost');
     if (!post || !post.text) throw new Error('无法读取帖子');
 
     const raw = (await chrome.storage.sync.get('config')).config || {};
@@ -101,16 +67,12 @@ async function handleFill(msg, sendResponse) {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!tab) throw new Error('no active tab');
 
-    const [result] = await chrome.scripting.executeScript({
-      target: { tabId: tab.id },
-      func: injectFillReply,
-      args: [msg.draft],
-    });
+    const result = await callInPage(tab.id, 'fillReply', [msg.draft]);
 
-    if (result?.result?.success) {
+    if (result?.success) {
       sendResponse({ success: true });
     } else {
-      sendResponse({ success: false, error: result?.result?.reason || '填入失败' });
+      sendResponse({ success: false, error: result?.reason || '填入失败' });
     }
   } catch (e) {
     sendResponse({ success: false, error: e.message });
