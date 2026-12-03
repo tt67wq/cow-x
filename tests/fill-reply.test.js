@@ -1,7 +1,7 @@
 // T-2 红测试：拷入 tests/fill-reply.test.js
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { planFill } from '../extension/inject/fill-reply.js';
+import { planFill } from './helpers/inject-esm.js';
 
 test('空框插入', () => {
   assert.deepEqual(planFill({ exists: true, text: '' }, 'draft'), { action: 'insert', reason: 'empty' });

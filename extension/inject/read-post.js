@@ -6,7 +6,7 @@
  * @param {Element|null} rootEl - DOM 根节点
  * @returns {{text: string, author: string, context: string[]}|null}
  */
-export function extractPost(rootEl) {
+function extractPost(rootEl) {
   if (!rootEl || typeof rootEl.querySelector !== 'function') return null;
   // 所有帖子（article[data-testid="tweet"]）
   const allTweets = rootEl.querySelectorAll('[data-testid="tweet"]');

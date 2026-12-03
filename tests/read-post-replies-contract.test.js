@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseHTML } from './dom-stub.js';
-import { extractPost } from '../extension/inject/read-post.js';
+import { extractPost } from './helpers/inject-esm.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 

@@ -2,7 +2,7 @@
 // 用标准 DOM API 风格的最小 stub（getAttribute），不带 .attrs —— 模拟真实浏览器
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { extractPost } from '../extension/inject/read-post.js';
+import { extractPost } from './helpers/inject-esm.js';
 
 function el(attrs, children = [], text = '') {
   return {

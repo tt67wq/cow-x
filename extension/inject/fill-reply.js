@@ -1,14 +1,14 @@
 // T-2: 填框注入脚本 — 纯决策函数 + 注入薄壳
 
 /** @param {{ exists: boolean, text: string }} boxState @param {string} draft */
-export function planFill(boxState, draft) {
+function planFill(boxState, draft) {
   if (!boxState.exists) return { action: 'skip', reason: 'textbox not found' };
   if (boxState.text) return { action: 'skip', reason: 'text already present' };
   return { action: 'insert', reason: 'empty' };
 }
 
 /** 注入薄壳：找 X 回复框，focus 后 execCommand insertText */
-export function fillReply(draft) {
+function fillReply(draft) {
   const box = document.querySelector('div[role=textbox][data-testid^=tweetTextarea]');
   if (!box) return { success: false, reason: 'textbox not found' };
 
@@ -21,4 +21,4 @@ export function fillReply(draft) {
   return { success: true };
 }
 // files 注入入口：注册到页面全局，供 executeScript func 二次调用（幂等）
-globalThis.cowX = Object.assign(globalThis.cowX || {}, { fillReply });
+globalThis.cowX = Object.assign(globalThis.cowX || {}, { fillReply, planFill });

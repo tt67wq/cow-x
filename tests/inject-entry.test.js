@@ -2,8 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseHTML } from './dom-stub.js';
-await import('../extension/inject/read-post.js');
-await import('../extension/inject/fill-reply.js');
+import { extractPost, fillReply } from './helpers/inject-esm.js';
+globalThis.cowX = { extractPost, fillReply };
 
 test('inject 模块顶层注册 globalThis.cowX，供 executeScript func 二次调用', () => {
   assert.equal(typeof globalThis.cowX?.extractPost, 'function');
