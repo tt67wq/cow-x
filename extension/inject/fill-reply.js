@@ -9,7 +9,10 @@ function planFill(boxState, draft) {
 
 /** 注入薄壳：找 X 回复框，focus 后 execCommand insertText */
 function fillReply(draft) {
-  const box = document.querySelector('div[role=textbox][data-testid^=tweetTextarea]');
+  // ego-lite 剥 data-testid：降级找任意 role=textbox（X 回复框是 contenteditable div）
+  const box = document.querySelector('div[role=textbox][data-testid^=tweetTextarea]')
+    || document.querySelector('div[role=textbox][contenteditable=true]')
+    || document.querySelector('div[role=textbox]');
   if (!box) return { success: false, reason: 'textbox not found' };
 
   const state = { exists: true, text: box.textContent || '' };
