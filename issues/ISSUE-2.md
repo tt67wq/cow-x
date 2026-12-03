@@ -8,3 +8,5 @@
 - 建议: 修 T-3 实现（main 分支），同步更新 tests/generate.test.js 的 messages 断言后回归。
 
 - status: fixing → T-6（cow-x-pi2）
+
+- status: closed（T-6 b77b600 修复，契约测试 generate-contract.test.js 在 main 绿）
