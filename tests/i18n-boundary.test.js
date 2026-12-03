@@ -34,7 +34,7 @@ test('HTML data-i18n / data-i18n-placeholder 引用的键都存在于两语言�
 test('JS getMessage 字面量引用的键都存在于两语言包', () => {
   let n = 0;
   for (const f of jsFiles) {
-    for (const m of read('extension/' + f).matchAll(/(?:getMessage|msg)\(\s*['"]([^'"]+)['"]\s*\)/g)) {
+    for (const m of read('extension/' + f).matchAll(/(?:getMessage|msg)\(\s*['"]([^'"]+)['"]/g)) {
       n++;
       assert.ok(m[1] in en, f + ' getMessage 缺失键(en): ' + m[1]);
       assert.ok(m[1] in zh, f + ' getMessage 缺失键(zh_CN): ' + m[1]);
