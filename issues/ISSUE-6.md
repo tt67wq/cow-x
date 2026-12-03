@@ -1,19 +1,42 @@
-# ISSUE-6: generate.js 缺少边际错误分支处理
+# ISSUE-6: background/panel 读 storage.sync 但 options 写 storage.local，配置不可达
 
-- 来源: T-3-review（cow-x-pi2）
-- 影响文件: extension/lib/generate.js（8313e0a + b77b600）
+- 来源: T-5-review（cow-x-pi2 评审 e76941a）
+- 影响文件: extension/background.js、extension/panel.js、extension/options.js
 - status: open
 
 ## 现象
 
-现有错误处理覆盖了两种场景（非 2xx 响应、缺 choices），以下边际场景未处理：
+options.js 保存配置到 `chrome.storage.local`：
 
-1. **fetch 网络异常**：`f(url, opts)` reject 时（断网、DNS 失败），异常原样传播，调用方只看到原始 TypeError/FetchError，无法区分网络错误与 bug。
-2. **响应 JSON 畸形**：`res.json()` 可能抛 SyntaxError，未包装为可读错误。
-3. **choices[0].message 缺失**：虽检查了 `choices[0]` 存在，但若 `choices[0].message` 为 undefined/null，`data.choices[0].message.content` 抛 TypeError。
-4. **cfg.baseUrl 缺失**：`cfg.baseUrl.replace(...)` 抛 TypeError，无前置校验和友好报错。
+```js
+await chrome.storage.local.set({ baseUrl, model, apiKey });
+```
+
+但 background.js 和 panel.js 从 `chrome.storage.sync` 读取：
+
+```js
+const raw = (await chrome.storage.sync.get('config')).config || {};
+```
+
+两个问题叠加：
+1. **区域不同**：`local` vs `sync`——不同 storage 区域，数据不互通
+2. **键名不同**：options 存 `{baseUrl, model, apiKey}` 三个独立键，background 读 `'config'` 单键
+
+结果：`chrome.storage.sync.get('config')` 始终返回 `{}`，`normalizeConfig({})` 只能产出默认值。
+
+## 影响
+
+- 用户在 options 页修改的 baseUrl/model/apiKey 完全不生效
+- 生成请求永远打向 `http://127.0.0.1:11434`，用 `llama3` 模型
+- API Key 永远为空
 
 ## 建议
 
-在 generate 函数内加 try/catch 包装 fetch 调用链路，或在前置对 cfg.baseUrl 做断言/默认值。优先级低——正常使用中 baseUrl 由 options 页校验后提供，网络异常由调用方 UI 兜底。
-- 备注: 原编号 ISSUE-5 与 conductor 的 T-5 内联复制 issue 撞号，改编号为 6。评审结论 approve（边际缺口不阻塞），本单优先级低。
+统一为一种方式，推荐 `chrome.storage.local`（sync 有 100KB 配额限制，不适合存 styles 大数组）：
+
+```js
+// background.js & panel.js 改为：
+const raw = await chrome.storage.local.get(['baseUrl', 'model', 'apiKey', 'styles']);
+const cfg = normalizeConfig(raw);
+```
+- status: fixing → T-10（storage 区域统一）
