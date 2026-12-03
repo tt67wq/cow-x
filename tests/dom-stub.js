@@ -28,8 +28,6 @@ class Node {
   }
 
   _match(node, sel) {
-    // #id
-    if (sel.startsWith('#')) return node.attrs.id === sel.slice(1);
     // [attr], [attr="val"]
     if (sel.startsWith('[')) {
       const m = sel.match(/^\[([\w-]+)(?:="([^"]*)")?\]$/);
@@ -37,6 +35,14 @@ class Node {
       const [, attr, val] = m;
       return val !== undefined ? node.attrs[attr] === val : attr in node.attrs;
     }
+    // tag[attr="val"] 组合，如 article[data-testid="tweet"][tabindex="-1"]
+    const combo = sel.match(/^([\w-]+)((?:\[[\w-]+(?:="[^"]*")?\])+)$/);
+    if (combo) {
+      if (node.tag !== combo[1]) return false;
+      return sel.match(/\[([\w-]+)(?:="([^"]*)")?\]/g).every(part => this._match(node, part));
+    }
+    // #id
+    if (sel.startsWith('#')) return node.attrs.id === sel.slice(1);
     return node.tag === sel;
   }
 }
