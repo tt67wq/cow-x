@@ -1,6 +1,6 @@
-const { test } = require('node:test');
-const assert = require('node:assert');
-const { generate } = require('../extension/lib/generate.js');
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { generate } from '../extension/lib/generate.js';
 
 const cfg = { baseUrl: 'http://127.0.0.1:11434', model: 'llama3', apiKey: 'sk-1' };
 
@@ -38,7 +38,7 @@ test('apiKey 为空则不发 Authorization 头', async () => {
   assert.ok(!('Authorization' in opts.headers));
 });
 
-test('非 2xx 抛 Error('本地 API ' + status)', async () => {
+test('非 2xx 抛错，含状态码', async () => {
   const fetchImpl = async () => ({ ok: false, status: 500, json: async () => ({}) });
   await assert.rejects(() => generate({ post: '', style: '', idea: '' }, cfg, fetchImpl), /本地 API 500/);
 });

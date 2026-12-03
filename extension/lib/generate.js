@@ -1,6 +1,6 @@
 'use strict';
 
-module.exports.generate = async function generate({ post, style, idea }, cfg, fetchImpl) {
+export async function generate({ post, style, idea }, cfg, fetchImpl) {
   const f = fetchImpl || fetch;
   const url = cfg.baseUrl.replace(/\/+$/, '') + '/v1/chat/completions';
   const headers = { 'Content-Type': 'application/json' };
@@ -20,4 +20,4 @@ module.exports.generate = async function generate({ post, style, idea }, cfg, fe
   const data = await res.json();
   if (!data.choices || !data.choices[0]) throw new Error('响应缺少 choices: ' + JSON.stringify(data).slice(0, 200));
   return data.choices[0].message.content;
-};
+}
