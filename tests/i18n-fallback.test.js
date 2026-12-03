@@ -12,8 +12,8 @@ test('panel/options initI18n 空串回退保留原文', () => {
     assert.match(s, /getMessage[\s\S]{0,120}(\|\||if|\?)/, f + ' 无回退逻辑');
   }
 });
-test('动态串有英文兜底（styleDefault/generateBtn/loading）', () => {
+test('动态串有英文兜底（generateBtn/generating 等）', () => {
   const s = read('extension/panel.js');
-  assert.match(s, /msg\('styleDefault', 'Default'\)/);
+  assert.match(s, /msg\('generateBtn', 'Generate 3 candidates'\)/);
   assert.match(s, /getMessage\(key\) \|\| fallback/);
 });

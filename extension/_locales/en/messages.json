@@ -71,12 +71,6 @@
   "saved": {
     "message": "Saved"
   },
-  "styleDefault": {
-    "message": "Default"
-  },
-  "styleLabel": {
-    "message": "Reply Style"
-  },
   "errTextPresent": {
     "message": "Reply box already has text"
   },

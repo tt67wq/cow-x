@@ -3,7 +3,6 @@ import { makeGenerateMsg } from './lib/messages.js';
 import { readConfig } from './lib/storage.js';
 
 const $ = (id) => document.getElementById(id);
-const styleSelect = $('style-select');
 const generateBtn = $('generate-btn');
 const cardsDiv = $('candidates');
 const copiedTip = $('copied-tip');
@@ -25,13 +24,6 @@ function initI18n() {
 
 async function init() {
   initI18n();
-  try {
-    const cfg = await readConfig(chrome);
-    const styles = Array.isArray(cfg.styles) ? cfg.styles.filter(Boolean) : [];
-    styleSelect.innerHTML = styles.length
-      ? styles.map((s, i) => '<option value="' + esc(s) + '"' + (i === 0 ? ' selected' : '') + '>' + esc(s) + '</option>').join('')
-      : '<option value="">' + esc(msg('styleDefault', 'Default')) + '</option>';
-  } catch { /* graceful degrade when storage unavailable */ }
 }
 
 function esc(s) {
@@ -79,7 +71,7 @@ generateBtn.addEventListener('click', async () => {
   cardsDiv.innerHTML = '';
   copiedTip.classList.add('hidden');
   try {
-    const response = await chrome.runtime.sendMessage(makeGenerateMsg({ style: styleSelect.value }));
+    const response = await chrome.runtime.sendMessage(makeGenerateMsg({ }));
     if (response.success && Array.isArray(response.candidates)) {
       renderCandidates(response.candidates);
     } else {

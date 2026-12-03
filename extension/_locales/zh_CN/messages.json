@@ -71,12 +71,6 @@
   "saved": {
     "message": "已保存"
   },
-  "styleDefault": {
-    "message": "默认"
-  },
-  "styleLabel": {
-    "message": "回复风格"
-  },
   "errTextPresent": {
     "message": "回复框已有内容"
   },
