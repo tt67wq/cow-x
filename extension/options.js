@@ -31,7 +31,7 @@ $('form').addEventListener('submit', async e => {
     apiKey: fd.get('apiKey'),
     persona: fd.get('persona') || '',
   });
-  if (!result.ok) { alert(result.error); return; }
+  if (!result.ok) { alert(chrome.i18n.getMessage('errInvalidBaseUrl')); return; }
   await writeConfig(chrome, result.payload);
   alert(chrome.i18n.getMessage('saved'));
 });
