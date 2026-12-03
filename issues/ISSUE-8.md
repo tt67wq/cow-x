@@ -37,4 +37,4 @@ tests/dom-stub.js 的 Node 类定义了 `.attrs` 对象，mock 环境通过。�
 
 - status: open
 
-- status: fixing → T-11（cow-x-pi1）
+- status: fixed via T-11（61b9595），待复评+测试
