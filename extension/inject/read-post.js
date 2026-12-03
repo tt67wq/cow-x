@@ -22,7 +22,8 @@ export function extractPost(rootEl) {
     };
   }
   // 主帖：详情页主帖 article 带 tabindex="-1"（回复没有），避免被排在主帖之后的回复干扰（ISSUE-4）
-  const mainTweet = allTweets.find(t => t.attrs && t.attrs.tabindex === '-1')
+  // shortcut: X 改版可能移除 tabindex，届时 fallback 到旧行为（最后一条 tweet），需回归 ISSUE-4
+  const mainTweet = allTweets.find(t => t.getAttribute('tabindex') === '-1')
     || allTweets[allTweets.length - 1];
   // 正文（主帖范围内查找）
   const textEl = mainTweet.querySelector('[data-testid="tweetText"]');
