@@ -1,5 +1,5 @@
 // cow-x options — 薄壳读写 chrome.storage.local，逻辑在 lib/config.js
-import { normalizeConfig } from './lib/config.js';
+import { normalizeConfig, buildSavePayload } from './lib/config.js';
 
 const $ = s => document.querySelector(s);
 
@@ -14,11 +14,13 @@ async function load() {
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
   const fd = new FormData(e.target);
-  await chrome.storage.local.set({
+  const result = buildSavePayload({
     baseUrl: fd.get('baseUrl'),
     model: fd.get('model'),
     apiKey: fd.get('apiKey'),
   });
+  if (!result.ok) { alert(result.error); return; }
+  await chrome.storage.local.set(result.payload);
   alert('已保存');
 });
 

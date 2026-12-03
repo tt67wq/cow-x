@@ -1,4 +1,5 @@
 // T-4: config 存取 — 纯函数 normalizeConfig + validateBaseUrl
+// T-7: + buildSavePayload (ISSUE-3)
 
 const DEFAULTS = {
   baseUrl: 'http://127.0.0.1:11434',
@@ -24,4 +25,14 @@ export function validateBaseUrl(url) {
   } catch {
     return false;
   }
+}
+
+/** @param {object} raw @returns {{ ok: true, payload: object } | { ok: false, error: string }} */
+export function buildSavePayload(raw) {
+  const baseUrl = raw.baseUrl || '';
+  if (!validateBaseUrl(baseUrl)) {
+    return { ok: false, error: '只允许本机地址 (127.0.0.1 或 localhost)' };
+  }
+  const cfg = normalizeConfig(raw);
+  return { ok: true, payload: { baseUrl: cfg.baseUrl, model: cfg.model, apiKey: cfg.apiKey } };
 }
