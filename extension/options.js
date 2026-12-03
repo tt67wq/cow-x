@@ -2,26 +2,23 @@
 import { normalizeConfig, buildSavePayload, permissionPatternFor } from './lib/config.js';
 import { collectPersonas } from './lib/personas-text.js';
 import { readConfig, writeConfig } from './lib/storage.js';
+import { createT } from './lib/i18n.js';
 
 const $ = s => document.querySelector(s);
 
-// ego-lite 等浏览器 getMessage 可能返回空串：空值保留 HTML 内置英文文案
-const msg = (key, fallback) => (chrome.i18n?.getMessage(key) || fallback);
+// 应用语言直读打包语言包（createT）；保存时切换即时生效
+let t = createT('zh');
+const msg = (key, fallback) => t(key, fallback);
 
-function initI18n() {
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const t = chrome.i18n?.getMessage(el.dataset.i18n);
-    if (t) el.textContent = t;
-  });
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-    const t = chrome.i18n?.getMessage(el.dataset.i18nPlaceholder);
-    if (t) el.placeholder = t;
-  });
+function applyI18n() {
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
 }
 
 async function load() {
-  initI18n();
   const c = await readConfig(chrome);
+  t = createT(c.uiLang === 'en' ? 'en' : 'zh');
+  applyI18n();
   $('[name=baseUrl]').value = c.baseUrl;
   $('[name=model]').value = c.model;
   $('[name=apiKey]').value = c.apiKey;
@@ -51,6 +48,9 @@ $('form').addEventListener('submit', async e => {
     if (!granted) { alert(msg('errPermissionDenied', 'Permission denied: the extension cannot call this API without access to its address')); return; }
   }
   await writeConfig(chrome, result.payload);
+  t = createT(result.payload.uiLang === 'en' ? 'en' : 'zh');
+  applyI18n();
+  refreshPersonaCardLabels();
   alert(msg('saved', 'Saved'));
 });
 
@@ -79,5 +79,14 @@ function addPersonaCard(name, text) {
 }
 
 $('#add-persona').addEventListener('click', () => addPersonaCard('', ''));
+
+// 语言下拉即时预览：不用等保存
+$('[name=uiLang]').addEventListener('change', e => { t = createT(e.target.value === 'en' ? 'en' : 'zh'); applyI18n(); refreshPersonaCardLabels(); });
+
+function refreshPersonaCardLabels() {
+  document.querySelectorAll('.p-name').forEach(el => { el.placeholder = t('personaNamePlaceholder'); });
+  document.querySelectorAll('.p-text').forEach(el => { el.placeholder = t('personaTextPlaceholder'); });
+  document.querySelectorAll('.del-persona').forEach(el => { el.textContent = t('delPersonaBtn'); });
+}
 
 load();

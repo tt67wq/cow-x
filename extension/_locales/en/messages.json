@@ -108,9 +108,9 @@
     "message": "Saved"
   },
   "uiLangHint": {
-    "message": "Language for reasons and translations on candidate cards. Replies still follow the post language."
+    "message": "UI text, reasons and translations. Replies still follow the post language."
   },
   "uiLangLabel": {
-    "message": "Display language (reason & translation)"
+    "message": "App language"
   }
 }

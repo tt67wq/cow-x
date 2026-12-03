@@ -2,9 +2,11 @@
 import { generateCandidates } from './lib/generate.js';
 import { readConfig } from './lib/storage.js';
 import { validateMsg } from './lib/messages.js';
+import { createT } from './lib/i18n.js';
 
-// ego-lite getMessage 可能返回空串：英文兜底
-const msg = (key, fallback) => (chrome.i18n?.getMessage(key) || fallback);
+// 应用语言随配置走（handleGenerate 里刷新）；默认中文
+let t = createT('zh');
+const msg = (key, fallback) => t(key, fallback);
 
 // --- 页面注入：先 files 注册 inject/ 模块全局入口，再 func 调用（MV3 files 注入无返回值）---
 
@@ -60,6 +62,7 @@ async function handleGenerate(msg, sendResponse) {
     }
 
     const cfg = await readConfig(chrome);
+    t = createT(cfg.uiLang === 'en' ? 'en' : 'zh');
 
     const candidates = await generateCandidates(
       { post: post.lang && post.lang !== 'zh' ? post.text + '\n\n[帖子原文语言标记: ' + post.lang + ']' : post.text, style: msg.style, persona: msg.persona },

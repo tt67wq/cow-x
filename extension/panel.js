@@ -2,6 +2,7 @@
 import { makeGenerateMsg } from './lib/messages.js';
 import { readConfig } from './lib/storage.js';
 import { DEFAULT_PERSONA } from './lib/personas-text.js';
+import { createT } from './lib/i18n.js';
 
 const $ = (id) => document.getElementById(id);
 const personaSelect = $('persona-select');
@@ -10,33 +11,29 @@ const cardsDiv = $('candidates');
 const copiedTip = $('copied-tip');
 const errorDiv = $('error');
 
-// ego-lite 等浏览器 getMessage 可能返回空串：空值保留 HTML 内置英文文案
-const msg = (key, fallback) => (chrome.i18n?.getMessage(key) || fallback);
+// 应用语言直读打包语言包（createT），不依赖 chrome.i18n——ego-lite getMessage 返回空串
+let t = createT('zh');
+const msg = (key, fallback) => t(key, fallback);
 
-function initI18n() {
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const t = chrome.i18n?.getMessage(el.dataset.i18n);
-    if (t) el.textContent = t;
-  });
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-    const t = chrome.i18n?.getMessage(el.dataset.i18nPlaceholder);
-    if (t) el.placeholder = t;
-  });
+function applyI18n() {
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
 }
 
 let personas = [];
 let uiLang = 'zh';
 
 async function init() {
-  initI18n();
   try {
     const cfg = await readConfig(chrome);
-    personas = Array.isArray(cfg.personas) ? cfg.personas : [];
     uiLang = cfg.uiLang === 'en' ? 'en' : 'zh';
+    t = createT(uiLang);
+    personas = Array.isArray(cfg.personas) ? cfg.personas : [];
     personaSelect.innerHTML = personas.length
       ? personas.map(p => '<option value="' + esc(p.name) + '">' + esc(p.name) + '</option>').join('')
       : '<option value="">' + esc(msg('personaDefault', 'Default')) + '</option>';
   } catch { /* storage unavailable */ }
+  applyI18n();
 }
 
 function esc(s) {
