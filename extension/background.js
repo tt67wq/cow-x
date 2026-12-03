@@ -18,6 +18,9 @@ async function callInPage(tabId, name, args = []) {
   return result?.result;
 }
 
+// 点工具栏图标直接打开侧边栏
+chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
+
 // --- 消息路由 ---
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
