@@ -12,7 +12,7 @@ export async function generate({ post, style, idea }, cfg, fetchImpl) {
       model: cfg.model,
       messages: [
         { role: 'system', content: style },
-        { role: 'user', content: post + '\n\n' + idea },
+        { role: 'user', content: post + '\n\n我的思路：' + idea },
       ],
     }),
   });

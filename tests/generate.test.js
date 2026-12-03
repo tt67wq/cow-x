@@ -26,7 +26,7 @@ test('拼接 URL、headers、messages，返回 content', async () => {
   assert.equal(payload.model, 'llama3');
   assert.deepEqual(payload.messages, [
     { role: 'system', content: '风格模板' },
-    { role: 'user', content: '帖子内容\n\n我的思路' },
+    { role: 'user', content: '帖子内容\n\n我的思路：我的思路' },
   ]);
 });
 
