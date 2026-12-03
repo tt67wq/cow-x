@@ -1,0 +1,77 @@
+{
+  "extName": {
+    "message": "cow-x"
+  },
+  "extDescription": {
+    "message": "Local Chrome extension: read X posts + local API reply drafts"
+  },
+  "styleLabel": {
+    "message": "Reply Style"
+  },
+  "styleDefault": {
+    "message": "Default"
+  },
+  "generateBtn": {
+    "message": "Generate 3 candidates"
+  },
+  "generating": {
+    "message": "Generating…"
+  },
+  "copiedTip": {
+    "message": "Copied! Paste it in the reply box."
+  },
+  "copyFailed": {
+    "message": "Copy failed: "
+  },
+  "generateFailed": {
+    "message": "Generation failed"
+  },
+  "bgConnectFailed": {
+    "message": "Connection to background failed. Please ensure the extension is loaded."
+  },
+  "optionsTitle": {
+    "message": "cow-x Settings"
+  },
+  "baseUrlLabel": {
+    "message": "Base URL"
+  },
+  "modelLabel": {
+    "message": "Model"
+  },
+  "apiKeyLabel": {
+    "message": "API Key"
+  },
+  "personaLabel": {
+    "message": "My Persona (generate replies matching this identity)"
+  },
+  "personaPlaceholder": {
+    "message": "e.g. A 30-year-old programmer who loves to complain but is kind-hearted, with a touch of self-deprecation"
+  },
+  "saveBtn": {
+    "message": "Save"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "errInvalidMessage": {
+    "message": "invalid message"
+  },
+  "errUnknownMsgType": {
+    "message": "unknown message type"
+  },
+  "errNoActiveTab": {
+    "message": "no active tab"
+  },
+  "errReadPostFailed": {
+    "message": "Unable to read post | diagnostic: "
+  },
+  "errFillFailed": {
+    "message": "Fill failed"
+  },
+  "baseUrlPlaceholder": {
+    "message": "http://127.0.0.1:3425"
+  },
+  "modelPlaceholder": {
+    "message": "dewu/qwen4-max"
+  }
+}
