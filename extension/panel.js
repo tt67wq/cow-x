@@ -25,12 +25,14 @@ function initI18n() {
 }
 
 let personas = [];
+let uiLang = 'zh';
 
 async function init() {
   initI18n();
   try {
     const cfg = await readConfig(chrome);
     personas = Array.isArray(cfg.personas) ? cfg.personas : [];
+    uiLang = cfg.uiLang === 'en' ? 'en' : 'zh';
     personaSelect.innerHTML = personas.length
       ? personas.map(p => '<option value="' + esc(p.name) + '">' + esc(p.name) + '</option>').join('')
       : '<option value="">' + esc(msg('personaDefault', 'Default')) + '</option>';

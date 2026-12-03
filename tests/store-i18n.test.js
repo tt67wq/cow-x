@@ -21,7 +21,7 @@ test('manifest name/description 用 __MSG__ 且 default_locale=en', () => {
 });
 test('panel/options HTML 无硬编码中文正文', () => {
   for (const f of ['extension/panel.html','extension/options.html']) {
-    const s = read(f).replace(/<style>[\s\S]*?<\/style>/g,'').replace(/<!--[\s\S]*?-->/g,'');
+    const s = read(f).replace(/<style>[\s\S]*?<\/style>/g,'').replace(/<!--[\s\S]*?-->/g,'').replace(/<option value="zh">中文<\/option>/g,''); // 语言选择器的语言名以母语显示，属自描述文案
     assert.ok(!/[\u4e00-\u9fff]/.test(s), f + ' 仍有中文');
   }
 });

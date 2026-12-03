@@ -23,7 +23,7 @@ function fakeChrome(initial = {}) {
 
 test('读写同一区域同一键集', async () => {
   assert.equal(STORAGE_AREA, 'local');
-  assert.deepEqual(CONFIG_KEYS, ['baseUrl', 'model', 'apiKey', 'personas', 'persona']);
+  assert.deepEqual(CONFIG_KEYS, ['baseUrl', 'model', 'apiKey', 'personas', 'persona', 'uiLang']);
   const chrome = fakeChrome();
   await writeConfig(chrome, { baseUrl: 'http://127.0.0.1:1234', model: 'm', apiKey: 'k' });
   const c = await readConfig(chrome);

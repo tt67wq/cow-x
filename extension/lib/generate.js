@@ -24,14 +24,18 @@ export async function generate({ post, style, idea }, cfg, fetchImpl) {
 
 
 // 3候选模式：要求纯文本（禁 markdown），非中文附中文译文，JSON 数组返回
-const CANDIDATE_SYS = (style) => [
+const CANDIDATE_SYS = (style, uiLang) => [
   style || '你是社交媒体回复助手。',
   '针对用户给的帖子，写 3 条不同角度的回复候选。',
   '硬性要求：',
   '1. 每条像真人随手发的回复，口语自然；禁止标题、编号、markdown 符号（**、#、>、- 列表等）。',
   '2. 回复语言必须与帖子原文语言一致：日语帖用日语回，英语帖用英语回，中文帖用中文回。帖子带翻译时以原文语言为准。',
-  '3. 如果回复不是中文，zh 字段给出中文译文；中文回复 zh 留空字符串。',
-  '4. reason 用一句中文说明这条的角度/为什么这样回。',
+  uiLang === 'en'
+    ? '3. If the reply text is not in English, the zh field MUST contain an English translation; if the reply is already English leave zh empty. The zh field is always English regardless of the post language.'
+    : '3. 如果回复不是中文，zh 字段必须给出中文译文；中文回复 zh 留空字符串。无论帖子是什么语言，zh 字段一律用中文。',
+  uiLang === 'en'
+    ? '4. reason MUST be one sentence in English explaining the angle. Always English, never the post language.'
+    : '4. reason 必须用一句中文说明这条的角度/为什么这样回。无论帖子是什么语言（日语/韩语/英语等），reason 一律用中文，不受帖子语言影响。',
   '只输出 JSON 数组，格式：[{"text":"回复正文","reason":"选择理由","zh":"中文译文或空串"}]，恰好 3 个元素，不要输出其他内容。',
 ].join('\n');
 
@@ -105,7 +109,7 @@ export async function generateCandidates({ post, style, persona }, cfg, fetchImp
     model: cfg.model,
     response_format: { type: 'json_object' },
     messages: [
-      { role: 'system', content: CANDIDATE_SYS(style) + (persona ? '\n\n回复者的人设（贴合此身份说话）：' + persona : '') },
+      { role: 'system', content: CANDIDATE_SYS(style, cfg.uiLang === 'en' ? 'en' : 'zh') + (persona ? '\n\n回复者的人设（贴合此身份说话）：' + persona : '') },
       { role: 'user', content: post },
     ],
   };

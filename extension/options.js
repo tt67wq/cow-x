@@ -25,6 +25,7 @@ async function load() {
   $('[name=baseUrl]').value = c.baseUrl;
   $('[name=model]').value = c.model;
   $('[name=apiKey]').value = c.apiKey;
+  $('[name=uiLang]').value = c.uiLang || 'zh';
   for (const p of c.personas) addPersonaCard(p.name, p.text);
   if (!c.personas.length) addPersonaCard('', '');
 }
@@ -36,6 +37,7 @@ $('form').addEventListener('submit', async e => {
     baseUrl: fd.get('baseUrl'),
     model: fd.get('model'),
     apiKey: fd.get('apiKey'),
+    uiLang: fd.get('uiLang'),
     personas: collectPersonas([...document.querySelectorAll('.persona-item')].map(el => ({
       name: el.querySelector('.p-name').value,
       text: el.querySelector('.p-text').value,

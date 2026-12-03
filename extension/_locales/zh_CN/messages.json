@@ -106,5 +106,11 @@
   },
   "saved": {
     "message": "已保存"
+  },
+  "uiLangHint": {
+    "message": "候选卡片上理由和译文用的语言。回复本身仍跟随帖子语言。"
+  },
+  "uiLangLabel": {
+    "message": "显示语言（理由与译文）"
   }
 }

@@ -62,6 +62,14 @@
     </div>
     <div class="field">
       <label for="f-apiKey" data-i18n="apiKeyLabel">API Key</label>
+    <label>
+      <span data-i18n="uiLangLabel">Display language (reason & translation)</span>
+      <select name="uiLang" id="f-uilang">
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+      </select>
+      <small data-i18n="uiLangHint">Language for reasons and translations on candidate cards. Replies still follow the post language.</small>
+    </label>
       <input id="f-apiKey" name="apiKey" type="password">
     </div>
   </div>
