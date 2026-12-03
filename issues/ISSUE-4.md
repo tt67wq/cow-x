@@ -8,3 +8,5 @@
 - 建议: 主帖定位改为不受回复干扰的方式，如：取所有 tweet 中不嵌套在其他 tweet 回复容器内的最后一条，或按 cellInnerDiv 结构/URL 焦点定位；fixture 补一个「含回复」的样例并断言主帖仍正确。
 
 - status: fixing → T-8（cow-x-pi3，T-1 实现者是 pi1，独立性 OK）
+
+- status: closed（T-8 d930b01 修复，含回复 fixture 测试在 main 绿；执行路径去重见 ISSUE-5/T-9）
