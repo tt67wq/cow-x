@@ -36,3 +36,5 @@ tests/dom-stub.js 的 Node 类定义了 `.attrs` 对象，mock 环境通过。�
 同时更新 dom-stub.js 的 Node 类增加 `getAttribute(name)` 方法，确保测试环境与浏览器 API 一致。
 
 - status: open
+
+- status: fixing → T-11（cow-x-pi1）

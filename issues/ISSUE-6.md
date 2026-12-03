@@ -40,3 +40,5 @@ const raw = await chrome.storage.local.get(['baseUrl', 'model', 'apiKey', 'style
 const cfg = normalizeConfig(raw);
 ```
 - status: fixing → T-10（storage 区域统一）
+
+- status: closed（T-10 320a302 修复，storage-keys 测试在 main 绿；待复评）
