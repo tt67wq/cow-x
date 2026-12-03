@@ -1,6 +1,6 @@
 // cow-x background service worker — T-5 总装 / T-9 去 issue-5
 import { generate } from './lib/generate.js';
-import { normalizeConfig } from './lib/config.js';
+import { readConfig } from './lib/storage.js';
 import { validateMsg } from './lib/messages.js';
 
 // --- 页面注入：先 files 注册 inject/ 模块全局入口，再 func 调用（MV3 files 注入无返回值）---
@@ -48,8 +48,7 @@ async function handleGenerate(msg, sendResponse) {
     const post = await callInPage(tab.id, 'extractPost');
     if (!post || !post.text) throw new Error('无法读取帖子');
 
-    const raw = (await chrome.storage.sync.get('config')).config || {};
-    const cfg = normalizeConfig(raw);
+    const cfg = await readConfig(chrome);
 
     const draft = await generate(
       { post: post.text, style: msg.style, idea: msg.idea },
