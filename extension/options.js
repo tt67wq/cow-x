@@ -1,11 +1,11 @@
-// cow-x options — 薄壳读写 chrome.storage.local，逻辑在 lib/config.js
+// cow-x options — T-10: 统一 storage 区域
 import { normalizeConfig, buildSavePayload } from './lib/config.js';
+import { readConfig, writeConfig } from './lib/storage.js';
 
 const $ = s => document.querySelector(s);
 
 async function load() {
-  const raw = await chrome.storage.local.get(['baseUrl', 'model', 'apiKey', 'styles']);
-  const c = normalizeConfig(raw);
+  const c = await readConfig(chrome);
   $('[name=baseUrl]').value = c.baseUrl;
   $('[name=model]').value = c.model;
   $('[name=apiKey]').value = c.apiKey;
@@ -20,7 +20,7 @@ $('form').addEventListener('submit', async e => {
     apiKey: fd.get('apiKey'),
   });
   if (!result.ok) { alert(result.error); return; }
-  await chrome.storage.local.set(result.payload);
+  await writeConfig(chrome, result.payload);
   alert('已保存');
 });
 

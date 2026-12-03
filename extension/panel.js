@@ -1,5 +1,6 @@
-// cow-x side panel — T-5
+// cow-x side panel — T-10: 统一 storage 区域
 import { makeGenerateMsg, makeFillMsg } from './lib/messages.js';
+import { readConfig } from './lib/storage.js';
 
 const $ = (id) => document.getElementById(id);
 const styleSelect = $('style-select');
@@ -15,8 +16,8 @@ let draft = '';
 
 async function init() {
   try {
-    const raw = (await chrome.storage.sync.get('config')).config || {};
-    const styles = Array.isArray(raw.styles) ? raw.styles.filter(Boolean) : [];
+    const cfg = await readConfig(chrome);
+    const styles = Array.isArray(cfg.styles) ? cfg.styles.filter(Boolean) : [];
     styleSelect.innerHTML = styles.length
       ? styles.map((s, i) => '<option value="' + esc(s) + '"' + (i === 0 ? ' selected' : '') + '>' + esc(s) + '</option>').join('')
       : '<option value="">默认</option>';
