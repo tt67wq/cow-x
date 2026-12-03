@@ -70,3 +70,43 @@ The extension never posts automatically; clipboard write happens only on card cl
 2. 点击卡片后绿色已复制状态
 3. 设置页：API 配置 + 人设卡片编辑器
 4. （可选）日语帖生成日语候选+中文译文
+
+## 隐私权规范页签 — 逐框粘贴文案（英文）
+
+### 单一用途说明（Single purpose）
+
+cow-x has one purpose: draft reply candidates for the X post the user is currently viewing, using an OpenAI-compatible API endpoint that the user configures. It reads the post, generates 3 candidate replies, and lets the user copy one. It never posts automatically.
+
+### 主机权限理由（Host permission justification）
+
+https://x.com/* and https://twitter.com/*: required to read the text of the post the user is viewing so replies can be drafted from it.
+https://*/* and http://127.0.0.1/* + http://localhost/*: the extension calls the OpenAI-compatible API endpoint that the user configures in Options. This can be any https cloud provider (OpenAI, DeepSeek, Moonshot, etc.) or a local server (Ollama, LM Studio), so the host pattern must be broad. No data is sent anywhere except this user-configured endpoint.
+
+### activeTab 理由
+
+Used only when the user clicks the extension icon, to access the current X tab and read the post being viewed. No background tab access.
+
+### scripting 理由
+
+Injects a small script into the current X tab (only on user click) to extract the visible post text and author handle. Nothing is injected without a user action.
+
+### sidePanel 理由
+
+Displays the generated reply candidates in Chrome's side panel so the user can read the post and the candidates side by side.
+
+### storage 理由
+
+Saves the user's API configuration (base URL, model, API key) and personas locally via chrome.storage.local. Nothing leaves the device except calls to the user-configured API.
+
+### 远程代码（Remote code）
+
+选 No — all code is bundled in the package; no remote scripts are loaded.
+
+### 数据使用认证
+
+三个复选框全部勾上（不出售数据 / 不用于无关目的 / 不用于信用评估），数据收集类型全部不勾。
+
+## 设置页 — 联系邮箱
+
+开发者控制台左侧「设置」→ 发布方联系邮箱 → 填你的 Gmail → 去邮箱点验证链接。
+建议同时把该邮箱写进 PRIVACY.md 的 Contact 段（商店会核对）。
