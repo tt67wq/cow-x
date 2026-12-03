@@ -61,7 +61,7 @@ export function parseCandidates(raw) {
     } catch { /* skip broken fragment */ }
   }
   if (objs.length) return normalizeCandidates(objs);
-  throw new Error('候选解析失败：响应不是有效 JSON');
+  throw new Error('候选解析失败：响应不是有效 JSON。原文片段: ' + str.slice(0, 200));
 }
 
 // 常见 LLM JSON 损伤修复：字符串内裸换行/制表符、尾逗号
@@ -72,7 +72,12 @@ function repairJson(text) {
     const ch = text[i];
     if (inStr) {
       if (ch === '\\') { out += ch + (text[i + 1] || ''); i++; continue; }
-      if (ch === '"') { inStr = false; out += ch; continue; }
+      if (ch === '"') {
+        // 字符串内未转义的英文引号：后面不是结构字符（,:}] 或结尾）就视为正文引号，转义保留
+        const next = text.slice(i + 1).match(/[^\s]/);
+        if (next && !',:}]'.includes(next[0])) { out += '\\"'; continue; }
+        inStr = false; out += ch; continue;
+      }
       if (ch === '\n') { out += '\\n'; continue; }
       if (ch === '\r') { continue; }
       if (ch === '\t') { out += '\\t'; continue; }
