@@ -95,6 +95,8 @@ Notes:
 
 ## Privacy
 
+Full policy: [PRIVACY.md](PRIVACY.md).
+
 - Post text is sent **only** to the local address you configure. There is no other network destination.
 - No analytics, no remote logging, no account system.
 - Clipboard write happens only when you click a candidate card.
