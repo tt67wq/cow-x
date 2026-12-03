@@ -54,7 +54,7 @@
     "message": "unknown message type"
   },
   "extDescription": {
-    "message": "Local Chrome extension: read X posts + local API reply drafts"
+    "message": "Read X posts and draft 3 reply candidates with your own AI API (local or cloud). You always hit Send yourself."
   },
   "extName": {
     "message": "cow-x"

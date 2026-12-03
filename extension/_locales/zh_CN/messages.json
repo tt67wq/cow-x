@@ -54,7 +54,7 @@
     "message": "未知消息类型"
   },
   "extDescription": {
-    "message": "纯本地 Chrome 插件：X 页面读取 + 本地 API 回复草稿"
+    "message": "读取 X 帖子，用你自己配置的 AI API（本地或云端）生成 3 条回复候选，发送永远由你自己点。"
   },
   "extName": {
     "message": "cow-x"
