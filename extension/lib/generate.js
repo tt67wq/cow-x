@@ -43,7 +43,7 @@ export function parseCandidates(raw) {
   return arr.slice(0, 3).map(c => ({ text: c.text.trim(), reason: String(c.reason || ''), zh: String(c.zh || '') }));
 }
 
-export async function generateCandidates({ post, style }, cfg, fetchImpl) {
+export async function generateCandidates({ post, style, persona }, cfg, fetchImpl) {
   const f = fetchImpl || fetch;
   const url = cfg.baseUrl.replace(/\/+$/, '') + '/v1/chat/completions';
   const headers = { 'Content-Type': 'application/json' };
@@ -54,7 +54,7 @@ export async function generateCandidates({ post, style }, cfg, fetchImpl) {
     body: JSON.stringify({
       model: cfg.model,
       messages: [
-        { role: 'system', content: CANDIDATE_SYS(style) },
+        { role: 'system', content: CANDIDATE_SYS(style) + (persona ? '\n\n回复者的人设（贴合此身份说话）：' + persona : '') },
         { role: 'user', content: post },
       ],
     }),

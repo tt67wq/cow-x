@@ -59,7 +59,7 @@ async function handleGenerate(msg, sendResponse) {
     const cfg = await readConfig(chrome);
 
     const candidates = await generateCandidates(
-      { post: post.text, style: msg.style },
+      { post: post.text, style: msg.style, persona: cfg.persona },
       cfg,
     );
 

@@ -9,6 +9,7 @@ async function load() {
   $('[name=baseUrl]').value = c.baseUrl;
   $('[name=model]').value = c.model;
   $('[name=apiKey]').value = c.apiKey;
+  $('[name=persona]').value = c.persona;
 }
 
 $('form').addEventListener('submit', async e => {
@@ -18,6 +19,7 @@ $('form').addEventListener('submit', async e => {
     baseUrl: fd.get('baseUrl'),
     model: fd.get('model'),
     apiKey: fd.get('apiKey'),
+    persona: fd.get('persona') || '',
   });
   if (!result.ok) { alert(result.error); return; }
   await writeConfig(chrome, result.payload);
