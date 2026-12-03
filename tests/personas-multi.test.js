@@ -42,3 +42,12 @@ test('background 用选中 persona 而非 cfg.persona', () => {
   const s = read('extension/background.js');
   assert.match(s, /persona: msg\.persona/);
 });
+
+test('有自定义人设时下拉不出现合成 Default 项', () => {
+  const js = read('extension/panel.js');
+  // Default option only in the empty-personas branch
+  assert.match(js, /personas\.length\s*\?|if\s*\(personas\.length\)|personas\.length === 0|!personas\.length/);
+  const i = js.indexOf('personaDefault');
+  const ctx = js.slice(Math.max(0, i - 260), i);
+  assert.ok(/length/.test(ctx), 'Default 项未按 personas 为空条件分支');
+});
