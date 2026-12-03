@@ -67,7 +67,7 @@ test('read-post.js 注册 globalThis.cowX.extractPost', () => {
 
 test('fill-reply.js 注册 globalThis.cowX.fillReply', () => {
   const src = readFileSync(join(__dirname, '..', 'extension', 'inject', 'fill-reply.js'), 'utf-8');
-  assert.match(src, /globalThis\.cowX\s*=\s*Object\.assign\(globalThis\.cowX\s*\|\|\s*\{\},\s*\{\s*fillReply\s*\}\)/);
+  assert.match(src, /globalThis\.cowX\s*=\s*Object\.assign\(globalThis\.cowX\s*\|\|\s*\{\},\s*\{[^}]*\bfillReply\b[^}]*\}\)/);
 });
 
 test('background.js 使用 callInPage 调用注入而不用内联副本', () => {
