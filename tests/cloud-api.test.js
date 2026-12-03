@@ -15,5 +15,5 @@ test('buildSavePayload 接受云地址', () => {
 });
 test('manifest host_permissions 覆盖任意 https', () => {
   const m = JSON.parse(readFileSync(new URL('../extension/manifest.json', import.meta.url), 'utf8'));
-  assert.ok(m.host_permissions.includes('https://*/*'));
+  assert.ok((m.optional_host_permissions || []).includes('https://*/*'), 'broad https moved to runtime-requested optional permissions');
 });

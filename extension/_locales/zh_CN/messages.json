@@ -41,6 +41,9 @@
   "errNoActiveTab": {
     "message": "无活动标签页"
   },
+  "errPermissionDenied": {
+    "message": "未授权：插件需要该 API 地址的访问权限才能调用"
+  },
   "errReadPostFailed": {
     "message": "无法读取帖子 | 诊断: "
   },

@@ -41,6 +41,9 @@
   "errNoActiveTab": {
     "message": "no active tab"
   },
+  "errPermissionDenied": {
+    "message": "Permission denied: the extension cannot call this API without access to its address"
+  },
   "errReadPostFailed": {
     "message": "Unable to read post | diagnostic: "
   },

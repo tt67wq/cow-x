@@ -110,3 +110,5 @@ Saves the user's API configuration (base URL, model, API key) and personas local
 
 开发者控制台左侧「设置」→ 发布方联系邮箱 → 填你的 Gmail → 去邮箱点验证链接。
 建议同时把该邮箱写进 PRIVACY.md 的 Contact 段（商店会核对）。
+
+注意：宽 https 权限已改为 optional_host_permissions（保存云地址时按域名弹窗申请），隐私表单主机权限理由按此口径。

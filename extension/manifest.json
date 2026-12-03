@@ -14,8 +14,7 @@
     "http://127.0.0.1/*",
     "http://localhost/*",
     "https://x.com/*",
-    "https://twitter.com/*",
-    "https://*/*"
+    "https://twitter.com/*"
   ],
   "action": {
     "default_title": "cow-x",
@@ -38,5 +37,8 @@
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
-  }
+  },
+  "optional_host_permissions": [
+    "https://*/*"
+  ]
 }

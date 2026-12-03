@@ -38,3 +38,9 @@ export function buildSavePayload(raw) {
   const cfg = normalizeConfig(raw);
   return { ok: true, payload: { baseUrl: cfg.baseUrl, model: cfg.model, apiKey: cfg.apiKey, personas: cfg.personas } };
 }
+// 远程 https 端点需要运行时授权（optional_host_permissions）；本机 http 已在 host_permissions
+export function permissionPatternFor(baseUrl) {
+  const u = new URL(baseUrl);
+  if (u.protocol !== 'https:') return null;
+  return `https://${u.hostname}/*`;
+}

@@ -1,5 +1,5 @@
 // cow-x options — T-10: 统一 storage 区域
-import { normalizeConfig, buildSavePayload } from './lib/config.js';
+import { normalizeConfig, buildSavePayload, permissionPatternFor } from './lib/config.js';
 import { collectPersonas } from './lib/personas-text.js';
 import { readConfig, writeConfig } from './lib/storage.js';
 
@@ -42,6 +42,12 @@ $('form').addEventListener('submit', async e => {
     }))),
   });
   if (!result.ok) { alert(msg('errInvalidBaseUrl', 'Invalid URL: any https address works; http only on 127.0.0.1 or localhost')); return; }
+  // 云 API：先向用户申请该域名访问权（宽权限已移入 optional_host_permissions）
+  const pattern = permissionPatternFor(result.payload.baseUrl);
+  if (pattern && chrome.permissions?.request) {
+    const granted = await chrome.permissions.request({ origins: [pattern] });
+    if (!granted) { alert(msg('errPermissionDenied', 'Permission denied: the extension cannot call this API without access to its address')); return; }
+  }
   await writeConfig(chrome, result.payload);
   alert(msg('saved', 'Saved'));
 });
