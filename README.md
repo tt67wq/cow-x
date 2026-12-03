@@ -41,6 +41,7 @@ Right-click the extension icon → **Options** (or open the extension details pa
 | Model | Model name exactly as your server reports it (e.g. `qwen2.5:7b` for Ollama — check `ollama list`). |
 | API Key | Sent as `Bearer <key>` to the configured address only. If your local server does not check auth, any placeholder works. |
 | Personas | One card per persona: name + free-form text (identity, tone, reply strategy). The selected persona is injected into the system prompt. With no personas configured, a built-in default strategy is used. |
+| Display language | Language for the reason line and translation on candidate cards: 中文 (default) or English. Reply text itself always follows the post language. |
 
 Examples:
 
