@@ -32,6 +32,12 @@
   "errReadPostFailed": {
     "message": "无法读取帖子 | 诊断: "
   },
+  "errTextPresent": {
+    "message": "回复框已有内容"
+  },
+  "errTextboxNotFound": {
+    "message": "找不到回复框"
+  },
   "errUnknownMsgType": {
     "message": "未知消息类型"
   },
@@ -71,10 +77,16 @@
   "saved": {
     "message": "已保存"
   },
-  "errTextPresent": {
-    "message": "回复框已有内容"
+  "styleDefault": {
+    "message": "默认"
   },
-  "errTextboxNotFound": {
-    "message": "找不到回复框"
+  "styleLabel": {
+    "message": "回复风格"
+  },
+  "stylesLabel": {
+    "message": "回复风格（每行一条：名称 | 提示词）"
+  },
+  "stylesPlaceholder": {
+    "message": "毒舌 | 犀利吐槽，一针见血\n温和治愈 | 共情为主，语气柔软"
   }
 }

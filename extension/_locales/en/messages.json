@@ -32,6 +32,12 @@
   "errReadPostFailed": {
     "message": "Unable to read post | diagnostic: "
   },
+  "errTextPresent": {
+    "message": "Reply box already has text"
+  },
+  "errTextboxNotFound": {
+    "message": "Reply box not found"
+  },
   "errUnknownMsgType": {
     "message": "unknown message type"
   },
@@ -71,10 +77,16 @@
   "saved": {
     "message": "Saved"
   },
-  "errTextPresent": {
-    "message": "Reply box already has text"
+  "styleDefault": {
+    "message": "Default"
   },
-  "errTextboxNotFound": {
-    "message": "Reply box not found"
+  "styleLabel": {
+    "message": "Reply Style"
+  },
+  "stylesLabel": {
+    "message": "Reply Styles (one per line: name | prompt)"
+  },
+  "stylesPlaceholder": {
+    "message": "Snarky | Sharp, witty roasts\nWarm | Empathetic and gentle"
   }
 }

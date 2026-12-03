@@ -54,7 +54,8 @@ test('writeConfig roundtrip 含 styles', async () => {
   assert.equal(c.baseUrl, 'http://localhost:8080');
   assert.equal(c.model, 'qwen');
   assert.equal(c.apiKey, 'sk-xxx');
-  assert.deepEqual(c.styles, ['友好', '尖锐']);
+  // styles 已升级为 {name,prompt} 对象；旧 string[] 读时自动迁移
+  assert.deepEqual(c.styles, [{ name: '友好', prompt: '友好' }, { name: '尖锐', prompt: '尖锐' }]);
 });
 
 test('baseUrl 尾斜杠被 normalizeConfig 去掉', async () => {
